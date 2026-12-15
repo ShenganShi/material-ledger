@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172e2a"><title>Material Ledger | 工程材料台账</title><style>:root{--green:#173e35;--deep:#142e29;--mint:#e2f0e8;--ink:#152522;--text:#334742;--muted:#637770;--line:#dfe6e0;--paper:#f4f6f2;--white:#fff;--red:#a34335;--shadow:0 7px 22px #1228200a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #80b99a;outline-offset:2px}button{border:0;border-radius:8px;font-weight:600}.shell{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--deep);color:#deebe3;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:25px 18px}.brand{display:flex;align-items:center;gap:12px;padding:3px 5px 33px}.logo{height:43px;width:43px;display:grid;place-items:center;background:#d6ebce;border-radius:11px;position:relative;color:#18382e;font-size:25px;font-weight:900;letter-spacing:-3px}.logo span{width:6px;height:6px;border-radius:2px;background:#588b59;position:absolute;right:6px;bottom:7px}.brand strong{display:block;font-size:17px;color:white;letter-spacing:-.5px}.brand small,.profile small{display:block;font-size:13px;color:#a2b9af}.navlabel{font-size:12px;font-weight:700;color:#8eaaa0;margin:12px 12px 10px;letter-spacing:1.2px}nav{display:grid;gap:7px}nav button{width:100%;padding:13px 12px;background:transparent;text-align:left;color:#c4d4cc;display:flex;align-items:center;gap:9px;font-size:15px}nav button span{font-size:18px;width:22px;text-align:center}nav button small{font-size:12px;color:#8fa9a0;margin-left:auto}nav button:hover,nav button.active{background:#2b4e45;color:white}nav button.active small{color:#c2e1d2}.side-bottom{margin-top:auto}.safe{font-size:13px;color:#afd0b9;display:flex;gap:8px;align-items:center;margin:0 12px 15px}.safe i{width:8px;height:8px;border-radius:50%;background:#8ccd99}.side-action{width:100%;background:#25473e;color:#d3e4d9;padding:11px;text-align:left;margin-bottom:22px;border:1px solid #395a50}.profile{border-top:1px solid #38544a;padding:19px 6px 0;display:flex;gap:12px;align-items:center}.avatar{background:#adc6a5;color:#1e4033;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-weight:800}.profile strong{display:block;font-size:15px;color:white}main{min-width:0}header{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:16px}.crumb{font-size:14px;color:var(--muted)}.crumb span{padding:0 8px;color:#a3afa8}.crumb b{color:var(--ink);font-weight:650}.topcontrols{display:flex;align-items:center;gap:10px}.primary{background:var(--green);color:white;padding:11px 17px;box-shadow:0 3px 6px #173e3520}.primary:hover{background:#245c4b}.secondary,.iconbtn{background:white;color:var(--text);border:1px solid var(--line);padding:10px 15px}.iconbtn{min-width:41px;height:41px;padding:0 10px;font-size:21px;display:inline-grid;place-items:center}.secondary:hover,.iconbtn:hover{background:#edf4ee}.section{padding:30px 32px 42px;max-width:1500px;margin:auto}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:25px}.eyebrow{font-size:12px;letter-spacing:1.4px;font-weight:800;color:#668675;text-transform:uppercase;margin-bottom:4px}h1{font-size:32px;letter-spacing:-1.2px;margin:0;line-height:1.2}h2{font-size:19px;letter-spacing:-.3px;margin:0}p{margin:8px 0;color:var(--muted)}.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}select,input,textarea{background:white;color:var(--ink);border:1px solid #ccd9d1;border-radius:7px;padding:10px 12px;min-width:0}select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#586d64 50%),linear-gradient(135deg,#586d64 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}.filter-label{font-size:14px;color:var(--muted);font-weight:650}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);box-shadow:var(--shadow);padding:21px 20px;border-radius:12px;min-width:0}.stat-label{font-size:14px;color:var(--muted);font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:7px}.stat-icon{height:34px;width:34px;display:grid;place-items:center;border-radius:8px;background:#e6f1e8;color:#31734d;font-size:17px}.value{font-size:29px;letter-spacing:-1px;font-weight:750;margin-top:12px;overflow-wrap:anywhere}.stat small{color:var(--muted);font-size:13px}.panels{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-bottom:22px}.card{background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;overflow:hidden}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px 21px;border-bottom:1px solid var(--line)}.cardhead small{font-size:13px;color:var(--muted)}.cardhead button,.textbutton{background:transparent;border:0;color:#2e7152;padding:6px 0;font-size:14px;white-space:nowrap}.cardbody{padding:20px}.empty{padding:33px 24px;text-align:center;min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center}.empty-icon{display:grid;place-items:center;border-radius:14px;background:#e8f1e9;color:#528164;width:49px;height:49px;font-size:23px;margin-bottom:11px}.empty strong{font-size:16px}.empty p{max-width:420px;font-size:14px;margin:6px 0 15px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:14px}thead{background:#f3f6f2;color:#63766e;font-size:13px}th,td{padding:14px 18px;border-bottom:1px solid #ebf0eb;vertical-align:middle}th{font-weight:700}td strong{font-size:14px}td small{display:block;color:var(--muted);white-space:normal;max-width:300px;font-size:12px}.numeric{text-align:right;font-variant-numeric:tabular-nums}.table-action{color:#286749;background:transparent;padding:7px 0}.table-action:hover{text-decoration:underline}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8faf7}.pill{border-radius:999px;padding:4px 9px;display:inline-block;background:#edf3ee;color:#4b6557;font-size:12px;font-weight:650}.up{color:#a34335;background:#fbece7}.down{color:#276d4b;background:#e4f3e8}.neutral{color:#62736a;background:#edf1ee}.notice{background:#e5efe5;border:1px solid #d4e4d5;padding:18px 20px;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.notice h2{font-size:17px}.notice p{font-size:14px;margin:4px 0 0;color:#43614e;max-width:720px}.bars{display:grid;gap:11px;padding:4px 0}.bar-row{display:grid;grid-template-columns:90px 1fr 100px;gap:10px;align-items:center;font-size:13px}.bar-track{height:16px;border-radius:4px;background:#eef3ee;overflow:hidden}.bar-fill{height:100%;background:#599b73;border-radius:4px}.search{min-width:240px}.subnote{font-size:13px;color:var(--muted);margin-top:12px}.loading{padding:50px;color:var(--muted)}.error{color:#ab3629;font-size:14px}.danger{color:#a34335;background:#fff0ed;padding:8px 12px}dialog{border:1px solid var(--line);padding:0;border-radius:14px;box-shadow:0 18px 70px #10282049;max-width:min(1080px,95vw);width:100%;max-height:90vh;overflow:auto}dialog::backdrop{background:#0f2924a0;backdrop-filter:blur(2px)}.dialog-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:white;position:sticky;top:0;z-index:2}.dialog-head h2{font-size:23px}.formbody{padding:22px 24px}.dialog-foot{display:flex;gap:10px;justify-content:flex-end;padding:15px 24px;border-top:1px solid var(--line);position:sticky;bottom:0;background:white;z-index:2;align-items:center}.dialog-foot .error{margin-right:auto;flex:1}.fieldgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:650;color:#496054}.field small{font-size:12px;font-weight:400;color:var(--muted)}.field input,.field select,.field textarea{width:100%;font-weight:400;font-size:15px}.wide{grid-column:1/-1}.items-head{margin-top:25px;display:flex;justify-content:space-between;align-items:center;gap:10px}.lineitem{display:grid;grid-template-columns:1.3fr 1.35fr .7fr .7fr .85fr .85fr 34px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:11px 0}.lineitem input,.lineitem select{padding:9px 8px;font-size:14px;width:100%}.lineitem button{height:35px;color:#a34335;border:1px solid #eedbd6;background:#fff6f2}.lineitem.labels{font-size:12px;color:var(--muted);font-weight:700;border:0;padding:12px 0 4px}.lineitem .desc{grid-column:1/-1;font-size:13px}.summarytotal{display:flex;justify-content:flex-end;font-size:18px;font-weight:700;margin:14px 0 20px}.attachment{background:#f5f8f3;border:1px dashed #c3d5c5;border-radius:9px;padding:14px;margin-top:14px}.attachment input{width:100%;margin-top:6px}.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}.detailmetric{padding:14px;border:1px solid var(--line);border-radius:8px}.detailmetric span{display:block;font-size:13px;color:var(--muted)}.detailmetric strong{font-size:22px}.history-bars{display:flex;align-items:flex-end;gap:4px;height:110px;border-bottom:1px solid var(--line);padding:8px 6px}.history-bars div{flex:1;background:#81b38d;max-width:45px;border-radius:4px 4px 0 0;min-height:2px}.history-bars div:last-child{background:#2f7152}.help-list{padding-left:20px;color:var(--text)}#toast{position:fixed;right:24px;bottom:24px;max-width:420px;background:var(--deep);color:white;padding:14px 18px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:10}#toast.show{display:block}.actionrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}.mobile-only{display:none}@media(max-width:1100px){.shell{grid-template-columns:205px 1fr}.sidebar{padding:20px 12px}.brand strong{font-size:15px}nav button small{display:none}.stats{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}.section{padding:23px 24px}header{padding:0 24px}.page-heading{align-items:flex-start;flex-direction:column}.lineitem{min-width:780px}.itemscroll{overflow:auto}}@media(max-width:690px){.shell{display:block}.sidebar{height:auto;position:static;padding:12px;display:block}.brand{padding:0 0 11px}.brand small,.navlabel,.side-bottom{display:none}nav{grid-template-columns:repeat(4,1fr);gap:4px}nav button{justify-content:center;display:block;text-align:center;padding:9px 4px;font-size:13px}nav button span{display:block;margin:auto;font-size:17px}header{height:62px;padding:0 12px}.crumb{font-size:12px}.primary{padding:9px 12px}.section{padding:18px 12px}.stats{gap:9px}.stat{padding:12px}.stat-icon{display:none}.value{font-size:24px}h1{font-size:27px}.notice{align-items:flex-start;flex-direction:column}.filters{width:100%}.search{min-width:0;width:100%}.filters select{max-width:100%}.fieldgrid{grid-template-columns:1fr 1fr}.dialog-head,.formbody,.dialog-foot{padding:14px}.detailgrid{grid-template-columns:1fr}.mobile-only{display:inline}}
+#scanDialog{width:min(1000px,95vw);max-width:1000px;max-height:94vh;overflow:auto}#scanDialog [hidden]{display:none!important}#scanDialog h2,#scanDialog h3{margin:0}#scanDialog .dialog-head{position:sticky;top:0;z-index:5;background:var(--white,#fff)}#scanDialog .dialog-head h2{font-size:21px}.scan-body{padding:22px}.scanner-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}.scanner-intro h2{font-size:21px}.scanner-intro p,.scan-review-head p{margin:5px 0 0;color:#60716a;font-size:14px;line-height:1.55}.scan-tag{flex-shrink:0;background:#e7f0e8;border:1px solid #cfe0d0;border-radius:30px;color:#285a40;font-weight:700;padding:6px 10px;font-size:12px}.scan-upload-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}.scan-upload{border:1.5px dashed #b9c9be;border-radius:10px;padding:22px 14px;background:#f7faf7;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:225px;gap:7px}.scan-upload-icon{font-size:30px;color:#3b6651}.scan-upload strong{font-size:16px}.scan-upload span{font-size:13px;color:#5c7264}.scan-picker{margin:8px 0;justify-content:center;flex-wrap:wrap}.scan-file-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;min-height:42px;padding:10px 16px}.scan-file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.scan-preview{min-height:225px;border:1px solid #dce5df;border-radius:10px;background:#f4f6f3;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;padding:10px}.scan-preview img{width:auto;max-width:100%;height:auto;max-height:310px;object-fit:contain;border-radius:5px;box-shadow:0 2px 9px #182b2220;transition:transform .2s}.scan-empty-img{color:#78887c;font-size:14px}.scan-tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:12px;align-items:center;background:#f4f6f3;position:relative;z-index:1;width:100%}.scan-tools button{font-size:12px;padding:8px 10px}.scan-mini-field{display:flex;align-items:center;gap:4px;color:#587064;font-size:12px}.scan-mini-field select{font-size:12px;padding:6px;border:1px solid #cdd7cf;border-radius:5px}.scan-statusbar{margin:15px 0;padding:11px 14px;border-radius:8px;background:#eff4ef;color:#3a5d47;font-size:14px;font-weight:600}.scan-statusbar progress{width:100%;height:11px;margin:7px 0 0;accent-color:#397654}.scan-statusbar .error{color:#a12828}.scan-details{border:1px solid #d9e2da;border-radius:8px;padding:12px 14px;margin-bottom:18px;background:white}.scan-details summary,.scan-line-source summary{cursor:pointer;font-weight:600;color:#43614c;font-size:13px}.scan-details textarea{margin-top:9px;resize:vertical;min-height:100px;width:100%;font-family:Consolas,monospace;font-size:13px;line-height:1.4}.scan-details .secondary{margin-top:8px}.scan-review-head{margin:18px 0 13px}.scan-flags{padding:12px 15px;background:#fff7e6;border:1px solid #edddbb;color:#77561c;border-radius:8px;font-size:13px;margin-bottom:16px}.scan-flags ul,.scan-validation ul,.scan-line-source ul{padding-left:18px;margin:6px 0 0;line-height:1.5}.scan-fields{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 18px;gap:12px}.scan-items-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0 10px}.scan-row{border:1px solid #d9e3db;border-radius:9px;padding:13px;margin-bottom:10px;background:#fff}.scan-rowhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#1c412d;font-size:14px}.scan-rowhead .iconbtn{height:27px;width:27px;min-height:27px;padding:0}.scan-rowfields{display:grid;grid-template-columns:1.5fr 1.55fr .75fr .75fr .9fr .9fr;gap:8px}.scan-rowfields label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:650;color:#5b6f60;min-width:0}.scan-rowfields input{min-width:0;width:100%;height:39px;font-size:13px;padding:7px 8px;border:1px solid #d6ded6;border-radius:6px}.scan-match-row{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:10px;margin-top:10px}.scan-match select{width:100%;max-width:100%;font-size:12px;padding:8px}.scan-compare{background:#f6f8f5;border-radius:7px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:43px;color:#68756b}.scan-compare.matched{background:#edf5ee;color:#315c3f}.scan-compare small{font-size:12px;line-height:1.4}.scan-delta{white-space:nowrap;font-size:15px;padding:4px 7px;border-radius:5px;background:#fff;font-variant-numeric:tabular-nums}.scan-delta.up{color:#ad392c;background:#fbe9e5}.scan-delta.down{color:#1b7043;background:#e3f2e7}.scan-delta.flat{color:#52675b}.scan-line-source{margin-top:8px;font-size:12px;color:#67786d;overflow-wrap:anywhere}.scan-line-source p{margin:6px 0;font-family:Consolas,monospace;white-space:pre-wrap}.scan-totals{margin-top:17px}.scan-totals .wide{grid-column:1/-1}.scan-validation{font-size:13px;border:1px solid #ccdacc;color:#2f6143;border-radius:8px;background:#edf5eb;padding:13px;line-height:1.4;margin-bottom:12px}.scan-validation.has-errors{background:#fff1ef;color:#9a342c;border-color:#efcbc4}.scan-validation.has-warnings{background:#fff8e7;color:#805e21;border-color:#eddbab}.scan-confirm{display:flex;align-items:flex-start;gap:9px;margin:10px 0;font-size:13px;line-height:1.45;color:#384d40;cursor:pointer}.scan-confirm input{width:17px;height:17px;accent-color:#2d774c;margin:1px 0 0;flex-shrink:0}.scan-savebar{position:sticky;bottom:-1px;background:#fff;border-top:1px solid #dbe5db;padding:15px 0 4px;margin-top:17px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2}.scan-savebar small{display:block;color:#738078;font-size:12px}.scan-savebar strong{font-size:22px;color:#1b422d;font-variant-numeric:tabular-nums}.scan-savebar button:disabled{opacity:.52;cursor:not-allowed}.scan-success{padding:16px;background:#e9f3ea;border:1px solid #cfe1d1;color:#315740;border-radius:9px;margin-bottom:14px}.scan-success p{margin:5px 0;font-size:14px}.scan-top-btn{white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.scan-upload .subnote{margin:4px 0;font-size:11px}.scan-row .field{min-width:0}.scan-row .field select{min-width:0}.scan-savebar .primary{min-height:42px}#scanDialog .scan-body{overflow:visible}
+@media(max-width:760px){#scanDialog{width:calc(100vw - 16px);max-height:96vh;border-radius:10px}.scan-body{padding:13px}.scan-upload-grid{grid-template-columns:1fr}.scan-upload{min-height:170px}.scan-preview{min-height:140px}.scan-preview img{max-height:270px}.scan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.scan-rowfields{grid-template-columns:repeat(2,minmax(0,1fr))}.scan-rowfields label:first-child,.scan-rowfields label:nth-child(2){grid-column:1/-1}.scan-match-row{grid-template-columns:1fr}.scanner-intro{gap:8px}.scan-tag{font-size:11px}.scan-top-btn{font-size:13px;padding:8px 11px}.topcontrols #add{font-size:13px;padding:8px 11px}.scan-savebar strong{font-size:19px}.scan-savebar .primary{font-size:13px}.scan-statusbar{font-size:13px}}
+
+ .cloud-sync{white-space:nowrap;font-size:13px;color:var(--muted)}.cloud-sync[data-state=online]{color:#17623d;background:#e2f0e8}.cloud-sync[data-state=offline]{color:#a34335;background:#fae4df}.cloud-info{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}.cloud-info p{margin:8px 0 14px;color:var(--muted)}@media(max-width:600px){.cloud-sync{font-size:11px;padding:6px}.topcontrols{gap:5px;flex-wrap:wrap}}  #authDialog{width:min(440px,calc(100vw - 28px));padding:0;border:0;border-radius:18px;overflow:auto;box-shadow:0 24px 80px #162e2955}#authDialog::backdrop{background:#102a24bb;backdrop-filter:blur(4px)}.auth-box{padding:32px;background:white}.auth-box h2{font-size:25px;margin:14px 0 4px}.auth-box>p{color:var(--muted);margin-bottom:24px}.auth-mark{background:var(--green);color:white;border-radius:12px;width:46px;height:46px;display:grid;place-items:center;font-size:25px;font-weight:700}.auth-box form{display:grid;gap:14px}.auth-box .primary{width:100%;padding:12px}.auth-box small{display:block;color:var(--muted);margin-top:14px}.auth-box #loginError:empty{display:none}#authSignout[hidden]{display:none} </style></head>
+<body><div class="shell"><aside class="sidebar"><div class="brand"><div class="logo">M<span></span></div><div><strong>Material Ledger</strong><small>工程材料台账</small></div></div><div class="navlabel">WORKSPACE</div><nav><button data-view="overview" class="active"><span>▦</span> 总览 <small>Overview</small></button><button data-view="documents"><span>▤</span> 采购单据 <small>Documents</small></button><button data-view="materials"><span>▥</span> 材料价格 <small>Materials</small></button><button data-view="vendors"><span>◫</span> 供应商 <small>Vendors</small></button></nav><div class="side-bottom"><div class="safe"><i></i> <span id="cloudSide">连接云端数据库…</span></div><button id="cloudBackup" class="side-action">☁ &nbsp;同步 / 历史备份</button><button id="backup" class="side-action">⇩ &nbsp; JSON 备份</button><button id="export" class="side-action">⇩ &nbsp; 导出 CSV</button><div class="profile"><div class="avatar">S</div><div><strong id="authUser">未登录</strong><small>Project Manager</small></div></div></div></aside>
+<main><header><div class="crumb">采购管理 <span>/</span> <b id="crumb">总览</b></div><div class="topcontrols"><button id="authSignout" class="secondary" hidden>退出登录</button><button id="cloudStatus" class="secondary cloud-sync" title="同步状态和备份">连接云端…</button><button id="refresh" class="iconbtn" title="刷新">↻</button><button id="scanReceipt" class="primary scan-top-btn">▤ &nbsp;扫描收据</button><button id="add" class="secondary">＋ &nbsp;手动录入</button></div></header><section id="content" aria-live="polite"><div class="loading">正在连接采购数据库…</div></section></main></div>
+<dialog id="editor"><form id="entryForm"><div class="dialog-head"><div><div class="eyebrow">PURCHASE DOCUMENT</div><h2 id="editorTitle">新增采购单据</h2></div><button type="button" id="close" class="iconbtn">×</button></div><div class="formbody" id="formbody"></div><div class="dialog-foot"><div id="formError" class="error" role="alert"></div><button type="button" id="cancel" class="secondary">取消</button><button type="submit" class="primary" id="save">保存单据</button></div></form></dialog>
+<dialog id="detail"><div class="dialog-head"><h2 id="detailTitle">材料价格记录</h2><button class="iconbtn" id="detailClose">×</button></div><div id="detailBody" class="formbody"></div></dialog>
+<dialog id="scanDialog"><div class="dialog-head"><div><div class="eyebrow">RECEIPT SCANNER</div><h2>拍照或上传 Receipt</h2></div><button type="button" class="iconbtn" id="scanClose" aria-label="关闭扫描">×</button></div><div id="scanBody" class="scan-body"></div></dialog><dialog id="authDialog"><div class="auth-box"><div class="auth-mark">M</div><h2>材料采购台账</h2><p>登录你的 Supabase App 账号，查看、扫描和更新云端材料记录。</p><form id="loginForm"><label class="field">App 邮箱<input type="email" id="loginEmail" required autocomplete="username" placeholder="you@example.com"></label><label class="field">App 登录密码<input type="password" id="loginPassword" required autocomplete="current-password" placeholder="不是数据库密码"></label><p id="loginError" class="error" role="alert"></p><button class="primary" id="loginConfirm" type="submit">登录材料台账</button></form><small>采购数据受账号权限保护。每次重新打开网页需要登录。</small></div></dialog><div role="status" id="toast"></div><script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let all=[],view='overview',project='',search='',kind='',vendor='',editId=null,loaded=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const money=n=>Number(n||0).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+const price=n=>Number(n||0).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4});
+const int=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:4});
+const date=s=>s||'—',purchase=i=>['Invoice','Receipt','Credit','Payment Summary'].includes(i.kind),sign=i=>i.kind==='Credit'?-1:1;
+const subtotal=i=>i.items.reduce((n,x)=>n+Number(x.line_total),0);
+const total=i=>sign(i)*(subtotal(i)+Number(i.tax||0)+Number(i.freight||0));
+const norm=s=>String(s??'').toLowerCase().trim().replace(/\s+/g,' ');
+const projectName=s=>s||'未分类';
+const labels={overview:'总览',documents:'采购单据',materials:'材料价格',vendors:'供应商'};
+const types=['Invoice','Receipt','Quotation','Purchase Order','Credit','Reference','Price observation','Purchase Summary','Payment Summary'];
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),4500)}
+const err=(m,s=400)=>Object.assign(new Error(m),{status:s});
+const trim=(s,n=240)=>String(s??'').trim().slice(0,n);
+const key=s=>trim(s,500).toLowerCase().normalize('NFKC').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ');
+const unitKey=s=>{let u=key(s);return ({each:'EA',ea:'EA',pc:'EA',pcs:'EA',piece:'EA',pieces:'EA',lf:'LF','linear feet':'LF',sf:'SF','sq ft':'SF',sheet:'SHEET',sheets:'SHEET',box:'BOX',boxes:'BOX',bag:'BAG',bags:'BAG',set:'SET',sets:'SET',pail:'PAIL',pails:'PAIL',gal:'GAL',gallon:'GAL',roll:'ROLL',rolls:'ROLL',bundle:'BUNDLE',bundles:'BUNDLE'})[u]||u.toUpperCase()};
+const num=(v,name,min=0)=>{if(v===''||v==null)throw err(name+' is required');let x=Number(v);if(!Number.isFinite(x)||x<min||Math.abs(x)>1e9)throw err('Invalid '+name);return x};
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+function parseRange(v){if(typeof v==='string'){try{v=JSON.parse(v)}catch{return null}}return Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&v[0]>=0&&v[1]>=v[0]?v:null}
+function normalize(a){
+ const vendor=trim(a.vendor),invoice_no=trim(a.invoice_no),date=trim(a.date,10),kind=trim(a.kind||'Invoice');
+ if(!vendor||!invoice_no)throw err('Vendor and document number are required.');
+ if(!/^\d{4}-\d\d-\d\d$/.test(date)||Number.isNaN(Date.parse(date+'T00:00:00Z'))||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)throw err('Valid document date is required.');
+ if(!types.includes(kind))throw err('Invalid document type.');
+ if(!Array.isArray(a.items)||!a.items.length||a.items.length>150)throw err('Add 1–150 line items.');
+ const items=a.items.map((i,j)=>{let material=trim(i.material),spec=trim(i.spec),unit=unitKey(i.unit);if(!material||!unit)throw err('Material & unit required on row '+(j+1));let quantity=num(i.quantity,'quantity',['Reference','Price observation','Payment Summary'].includes(kind)?0:0.000001),unit_price=num(i.unit_price,'unit price');let line_total=i.line_total==null||i.line_total===''?round(quantity*unit_price):num(i.line_total,'line total');return {material,spec,unit,material_key:[key(material),key(spec),unit].join('|'),original_description:trim(i.original_description,1000),quantity,unit_price,line_total,...(parseRange(i.price_range)?{price_range:parseRange(i.price_range)}:{}),...(parseRange(i.historical_range)?{historical_range:parseRange(i.historical_range)}:{})}});
+ return {vendor,vendor_key:key(vendor),invoice_no,invoice_key:key(invoice_no),date,kind,project:trim(a.project),tax:num(a.tax??0,'tax'),freight:num(a.freight??0,'freight'),notes:trim(a.notes,3000),source:trim(a.source,500),scan_fingerprint:trim(a.scan_fingerprint,150),ocr_reviewed:a.ocr_reviewed===true,...(a.printed_total!=null&&a.printed_total!==''&&Number.isFinite(Number(a.printed_total))?{printed_total:Number(a.printed_total)}:{}),...(a.printed_subtotal!=null&&a.printed_subtotal!==''&&Number.isFinite(Number(a.printed_subtotal))?{printed_subtotal:Number(a.printed_subtotal)}:{}),items};
+}
+
+let cloudDocs=[],cloudSyncTime='',cloudOnline=false,cloudLoading=false,editRevision=null;
+function getLocal(){return cloudDocs.map(x=>x)}
+function syncStatus(ok,details=''){
+ cloudOnline=ok;let el=$('#cloudStatus');if(el){el.textContent=ok?'云端已同步':'云端未连接';el.dataset.state=ok?'online':'offline';el.title=details||cloudSyncTime}
+ let p=$('#cloudSide');if(p)p.textContent=ok?'云端数据库 · '+(cloudSyncTime?new Date(cloudSyncTime).toLocaleTimeString():'已连接'):'云端数据库未连接';
+}
+const SB_URL='https://otivpzedcllfyeonndbk.supabase.co';
+const SB_PUBLIC='sb_publishable_5ENlJnNn35yLT2nKjYnECw_wTte5ZdZ';
+let sbSession=null,sbRefreshPending=null;
+async function sbFetch(path,opts={},token=null){
+ const headers={apikey:SB_PUBLIC,'Content-Type':'application/json',...(opts.headers||{})};
+ if(token)headers.Authorization='Bearer '+token;
+ const response=await fetch(SB_URL+path,{method:opts.method||'GET',body:opts.body,headers,cache:'no-store',credentials:'omit'});
+ let raw=await response.text(),data=null;try{data=raw?JSON.parse(raw):null}catch{throw Error('数据库返回了无法识别的内容，请检查网络。')}
+ if(!response.ok){let code=data?.code||data?.error_code, status=code==='23505'||code==='40001'?409:code==='42501'?403:response.status;
+  let message=status===409?(code==='40001'?'另一设备已修改此单据，请刷新后重新确认。':'相同供应商、单号或照片已经存在。'):status===403?'当前账号未获材料台账授权。':data?.message||data?.msg||data?.error_description||data?.error||'数据库连接失败。';
+  throw Object.assign(Error(message),{status,code});
+ }
+ return data;
+}
+function sbSetSession(s){
+ if(!s?.access_token||!s?.refresh_token)throw Error('无法建立有效登录会话。');
+ sbSession={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:Number(s.expires_at)||(Date.now()/1000+Number(s.expires_in||3600)),email:s.user?.email||sbSession?.email||''};
+}
+async function sbToken(){
+ if(!sbSession)throw Object.assign(Error('请先登录材料台账。'),{status:401});
+ if(sbSession.expires_at-Date.now()/1000>90)return sbSession.access_token;
+ if(!sbRefreshPending)sbRefreshPending=(async()=>{try{let fresh=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:sbSession.refresh_token})});sbSetSession(fresh);return sbSession.access_token}catch(e){if(e.status===400||e.status===401){sbSession=null;openAuth()}throw e}finally{sbRefreshPending=null}})();
+ return sbRefreshPending;
+}
+async function sbRest(p,opts={}){
+ let t=await sbToken();try{return await sbFetch('/rest/v1/'+p,opts,t)}catch(e){if(e.status===401){if(sbSession)sbSession.expires_at=0;t=await sbToken();return sbFetch('/rest/v1/'+p,opts,t)}throw e}
+}
+function sbRpc(name,body){return sbRest('rpc/'+name,{method:'POST',body:JSON.stringify(body)})}
+function showAuthError(msg=''){let e=$('#loginError');if(e)e.textContent=msg}
+function openAuth(){
+ let d=$('#authDialog');if(!d)return;cloudDocs=[];all=[];loaded=false;syncStatus(false,'尚未登录');$('#content').innerHTML='<div class="section"><div class="card"><h2>登录材料台账</h2><p>使用刚刚在 Supabase 中设置的 App 邮箱与密码，即可访问云端数据库。<br>采购数据不会保存在网页文件中。</p></div></div>';
+ for(let el of ['#scanReceipt','#add','#refresh','#backup','#export','#cloudBackup','#cloudStatus']){let b=$(el);if(b)b.disabled=true}
+ $('#authSignout').hidden=true;
+ if(!d.open)d.showModal();
+}
+async function sbLogin(e){
+ e.preventDefault();const button=$('#loginConfirm'),pwd=$('#loginPassword'),email=$('#loginEmail').value.trim();button.disabled=true;button.textContent='正在登录…';showAuthError();
+ try{
+  let s=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pwd.value})});sbSetSession(s);pwd.value='';
+  let allowed=await sbRpc('ledger_is_member',{});if(allowed!==true){sbSession=null;throw Error('这个账号不在材料台账的允许名单中。')}
+  $('#authDialog').close();$('#authSignout').hidden=false;$('#authUser').textContent=sbSession.email||'已登录';
+  for(let el of ['#scanReceipt','#add','#refresh','#backup','#export','#cloudBackup','#cloudStatus']){let b=$(el);if(b)b.disabled=false}
+  await load();toast(cloudOnline&&loaded?'已连接你的 Supabase 云端数据库':'登录成功，但数据读取未完成，请刷新重试。');
+ }catch(err){sbSession=null;pwd.value='';showAuthError(err.message==='Invalid login credentials'?'邮箱或 App 密码不正确。':err.message);if(!$('#authDialog').open)openAuth()}
+ finally{button.disabled=false;button.textContent='登录材料台账'}
+}
+async function sbLogout(){
+ if(!confirm('退出当前材料台账？云端记录会保留。'))return;let current=sbSession;sbSession=null;try{if(current)await sbFetch('/auth/v1/logout?scope=local',{method:'POST'},current.access_token)}catch{}
+ openAuth();$('#loginPassword').value='';$('#authUser').textContent='未登录';
+}
+async function sbAllDocs(){
+ let result=[];for(let offset=0;offset<100000;offset+=500){let page=await sbRest('ledger_documents?select=payload,revision,updated_at,deleted&deleted=eq.false&order=updated_at.desc,id.asc&limit=500&offset='+offset);if(!Array.isArray(page))throw Error('Invalid database response');result.push(...page.map(x=>({...x.payload,revision:x.revision,updated_at:x.updated_at,deleted:x.deleted})));if(page.length<500)return result}
+ throw Error('单据超过当前分页上限，请先备份后联系管理员。');
+}
+async function cloudRequest(path,opts={}){
+ let method=opts.method||'GET';if(!sbSession)throw Object.assign(Error('请先登录材料台账。'),{status:401});
+ if(path==='documents'&&method==='GET')return {documents:await sbAllDocs(),synced_at:new Date().toISOString()};
+ if(path==='documents'&&method==='POST'){const body=normalize(JSON.parse(opts.body));return sbRpc('ledger_write',{p_action:'create',p_doc:body})}
+ let doc=path.match(/^documents\/([A-Za-z0-9-]{1,100})$/);
+ if(doc&&['PUT','DELETE'].includes(method)){let input=JSON.parse(opts.body||'{}');return sbRpc('ledger_write',{p_action:method==='PUT'?'update':'delete',p_doc:method==='PUT'?normalize(input):null,p_id:doc[1],p_expected_revision:input.expected_revision})}
+ let restore=path.match(/^history\/([A-Za-z0-9-]{1,100})\/restore$/);
+ if(restore&&method==='POST'){let a=JSON.parse(opts.body);return sbRpc('ledger_write',{p_action:'restore',p_id:restore[1],p_expected_revision:a.expected_revision,p_restore_revision:a.revision})}
+ let h=path.match(/^history(?:\/([A-Za-z0-9-]{1,100}))?$/);
+ if(h&&method==='GET'){
+ let versions=await sbRest('ledger_versions?select=document_id,revision,payload,deleted,action,recorded_at,ledger_documents(revision,deleted)&order=recorded_at.desc,document_id.asc,revision.desc&limit='+(h[1]?'300':'200')+(h[1]?'&document_id=eq.'+encodeURIComponent(h[1]):''));
+ return versions.map(v=>{let p=v.payload,latest=v.ledger_documents;return {id:v.document_id,revision:v.revision,action:v.action,deleted:v.deleted,date:v.recorded_at,vendor:p.vendor,invoice_no:p.invoice_no,kind:p.kind,project:p.project,items:p.items.length,total:p.items.reduce((n,i)=>n+Number(i.line_total||0),0)+Number(p.tax||0)+Number(p.freight||0),current_revision:latest?.revision??v.revision,current_deleted:latest?.deleted??v.deleted}})
+ }
+ throw Error('不支持的数据库操作。');
+}
+
+async function api(path,opts={}){
+ let m=opts.method||'GET';
+ try{
+ if(path==='documents'&&m==='GET'){
+ let d=await cloudRequest(path);cloudDocs=d.documents.sort((a,b)=>b.date.localeCompare(a.date)||String(b.created_at).localeCompare(String(a.created_at)));cloudSyncTime=d.synced_at;syncStatus(true);
+ return cloudDocs;
+ }
+ if(path.startsWith('documents/')&&['PUT','DELETE'].includes(m)){
+ let id=path.split('/')[1],revision=m==='PUT'&&editId===id?editRevision:cloudDocs.find(d=>d.id===id)?.revision;
+ opts={...opts,body:JSON.stringify({...JSON.parse(opts.body||'{}'),expected_revision:revision})};
+ }
+ let out=await cloudRequest(path,opts);if(m!=='GET'){if(path.startsWith('documents')&&out.id){cloudDocs=cloudDocs.filter(x=>x.id!==out.id);if(!out.deleted)cloudDocs.push(out)}cloudSyncTime=new Date().toISOString();syncStatus(true)}
+ return out;
+ }catch(e){if(!e.status||e.status>=500||e.status===401)syncStatus(false,e.message);throw e}
+}
+async function syncQuiet(){
+ if(!sbSession)return;
+ if(cloudLoading||document.hidden||$$('dialog').some(x=>x.open))return;
+ cloudLoading=true;try{let prev=JSON.stringify(cloudDocs.map(x=>[x.id,x.revision]).sort());let rs=await api('documents');let next=JSON.stringify(rs.map(x=>[x.id,x.revision]).sort());if(prev!==next||!loaded){all=rs;loaded=true;render()}}catch{}finally{cloudLoading=false}
+}
+async function downloadCloudBackup(){
+ try{let docs=await api('documents');all=docs;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({version:2,exported_at:new Date().toISOString(),documents:docs},null,2)],{type:'application/json'}));a.href=u;a.download='Material_Ledger_Cloud_Backup_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('云端完整备份已下载')}catch(e){toast('无法获取最新数据：'+e.message)}
+}
+async function cloudHistory(id=''){
+ const d=$('#detail');$('#detailTitle').textContent=id?'单据历史版本':'数据库同步与备份';$('#detailBody').innerHTML='<div class="loading">读取云端备份…</div>';if(!d.open)d.showModal();
+ try{
+ const hist=await api(id?'history/'+encodeURIComponent(id):'history');
+ const label={create:'新增',update:'修改',delete:'删除',restore:'恢复',historical_import:'历史导入'};
+ $('#detailBody').innerHTML='<div class="cloud-info"><strong>云端数据库</strong><p>使用同一个材料台账 App 邮箱和密码登录，电脑和手机读取同一 Supabase 数据库。每次新增、编辑、删除和恢复都会留下独立版本。最近 200 条变更可在此查看，单据历史可查看最近 300 个版本。</p><div class="actionrow"><button class="primary" id="cloudDownload">下载完整 JSON 备份</button><button class="secondary" id="cloudImport">导入旧版备份</button><button class="secondary" id="cloudRefresh">刷新</button></div></div>'+
+ (hist.length?table(['单据 / 操作','版本','时间','记录金额','操作'],hist.map(x=>'<tr><td><strong>'+esc(x.vendor+' #'+x.invoice_no)+'</strong><small>'+esc(label[x.action]||x.action)+(x.current_deleted?' · 已删除':'')+'</small></td><td>v'+x.revision+'</td><td>'+esc(new Date(x.date).toLocaleString())+'</td><td class="numeric">'+money(x.total)+'</td><td>'+(!x.deleted&&(x.current_deleted||x.revision!==x.current_revision)?'<button type="button" class="secondary restore-cloud" data-doc="'+esc(x.id)+'" data-revision="'+x.revision+'" data-current="'+x.current_revision+'">恢复</button>':'<small>'+(!x.deleted?'当前版本':'删除记录')+'</small>')+'</td></tr>')):empty('','暂无历史','保存单据后会自动产生备份。'));
+ $('#cloudDownload').onclick=downloadCloudBackup;$('#cloudImport').onclick=()=>{d.close();importDialog()};$('#cloudRefresh').onclick=()=>cloudHistory(id);
+ $$('.restore-cloud').forEach(b=>b.onclick=async()=>{if(!confirm('恢复选中的单据版本？当前版本也会保留在历史记录中。'))return;b.disabled=true;try{await cloudRequest('history/'+encodeURIComponent(b.dataset.doc)+'/restore',{method:'POST',body:JSON.stringify({revision:Number(b.dataset.revision),expected_revision:Number(b.dataset.current)})});await load();await cloudHistory(id);toast('版本已恢复并同步')}catch(e){toast(e.message);b.disabled=false}})
+ }catch(e){$('#detailBody').innerHTML='<p class="error">'+esc(e.message)+'</p><button id="cloudRetry" class="primary">重试</button>';$('#cloudRetry').onclick=()=>cloudHistory(id)}
+}
+function initCloudUI(){
+ $('#cloudStatus').onclick=()=>cloudHistory();$('#cloudBackup').onclick=()=>cloudHistory();$('#backup').onclick=downloadCloudBackup;
+ document.addEventListener('click',e=>{let b=e.target.closest('[data-action=cloudHistory]');if(b){e.preventDefault();cloudHistory(b.dataset.id||'')}});
+ setInterval(syncQuiet,20000);window.addEventListener('focus',syncQuiet);document.addEventListener('visibilitychange',syncQuiet);
+}
+
+function visible(){return all.filter(i=>(!project||(project==='__none'?!i.project:i.project===project))&&(!vendor||i.vendor===vendor)&&(!kind||i.kind===kind))}
+function projectOpts(){let a=[...new Set(all.map(i=>i.project).filter(Boolean))].sort();return '<option value="">全部项目 | All projects</option>'+a.map(v=>'<option '+(project===v?'selected':'')+' value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'<option value="__none" '+(project==='__none'?'selected':'')+'>未分类</option>'}
+function match(i,q){return norm([i.vendor,i.invoice_no,i.project,i.kind,i.notes,i.source,...i.items.map(x=>x.material+' '+x.spec+' '+x.original_description)].join(' ')).includes(norm(q))}
+const priceOnly=i=>['Reference','Price observation'].includes(i.kind);
+const labelKind=k=>({'Reference':'历史参考价','Price observation':'发票单价记录','Purchase Summary':'历史采购数量汇总','Payment Summary':'已付款未拆分明细','Purchase Order':'采购订单','Invoice':'发票','Receipt':'收据','Credit':'贷项','Quotation':'报价'})[k]||k;
+const priceDisplay=x=>!x?'—':x.price_range?price(x.price_range[0])+'–'+price(x.price_range[1]):price(x.unit_price);
+const docAmount=i=>priceOnly(i)?'—':i.kind==='Purchase Summary'&&total(i)===0?'未核实':money(total(i));
+function catalog(rs){let map=new Map();for(let i of rs){if(i.kind==='Payment Summary')continue;for(let x of i.items){let k=x.material_key||[norm(x.material),norm(x.spec),x.unit].join('|');if(!map.has(k))map.set(k,{key:k,material:x.material,spec:x.spec,unit:x.unit,history:[]});map.get(k).history.push({...x,vendor:i.vendor,date:i.date,invoice_no:i.invoice_no,docId:i.id,project:i.project,kind:i.kind,created_at:i.created_at})}}return [...map.values()].map(m=>{m.history.sort((a,b)=>b.date.localeCompare(a.date)||String(b.created_at).localeCompare(String(a.created_at)));m.actual=m.history.filter(x=>['Invoice','Receipt','Purchase Order','Price observation'].includes(x.kind));m.latest=m.actual[0];m.previous=m.latest?m.actual.find(x=>x.docId!==m.latest.docId&&x.date<m.latest.date):null;m.sameVendor=m.latest?m.actual.find(x=>x.docId!==m.latest.docId&&x.date<m.latest.date&&norm(x.vendor)===norm(m.latest.vendor)):null;m.reference=m.history.find(x=>x.kind==='Reference')||m.history.find(x=>x.kind==='Purchase Summary');m.change=m.previous&&m.previous.unit_price>0?(m.latest.unit_price/m.previous.unit_price-1)*100:null;return m}).sort((a,b)=>a.material.localeCompare(b.material)||a.spec.localeCompare(b.spec))}
+function change(v){return v==null?'<span class="pill neutral">—</span>':'<span class="pill '+(v>0?'up':v<0?'down':'neutral')+'">'+(v>0?'+':'')+v.toFixed(1)+'%</span>'}
+function empty(icon,title,desc,btn=''){return '<div class="empty"><div class="empty-icon">'+icon+'</div><strong>'+title+'</strong><p>'+desc+'</p>'+btn+'</div>'}
+function button(label,action,id,cls='table-action'){return '<button class="'+cls+'" data-action="'+action+'" data-id="'+esc(id||'')+'">'+label+'</button>'}
+function block(title,sub,body,action=''){return '<div class="card"><div class="cardhead"><div><h2>'+title+'</h2>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+action+'</div>'+body+'</div>'}
+function table(h,rows){return '<div class="tablewrap"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function rowsDocs(rs){return rs.map(i=>'<tr><td><button class="table-action" data-action="document" data-id="'+esc(i.id)+'"><strong>'+esc(i.invoice_no)+'</strong></button><small>'+esc(labelKind(i.kind))+'</small></td><td>'+esc(i.vendor)+'</td><td>'+esc(i.date)+'</td><td><span class="pill">'+esc(projectName(i.project))+'</span></td><td class="numeric">'+i.items.length+'</td><td class="numeric"><strong>'+docAmount(i)+'</strong></td><td>'+button('查看','document',i.id)+'</td></tr>')}
+function rowsMat(ms){return ms.map(m=>{let shown=m.latest||m.reference;return '<tr><td><button class="table-action" data-action="material" data-id="'+esc(m.key)+'"><strong>'+esc(m.material)+'</strong></button><small>'+esc(m.spec||'规格未注明')+'</small></td><td>'+esc(m.unit)+'</td><td>'+esc(shown?.vendor||'—')+'</td><td class="numeric">'+priceDisplay(m.previous)+'</td><td class="numeric"><strong>'+priceDisplay(shown)+'</strong><small>'+esc(shown?labelKind(shown.kind):'暂无价格')+'</small></td><td>'+change(m.change)+'</td><td>'+button('历史 ('+m.history.length+')','material',m.key)+'</td></tr>'})}
+function heading(title,desc,controls=''){return '<div class="page-heading"><div><div class="eyebrow">MATERIAL LEDGER</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="filters"><span class="filter-label">分类</span><select id="projectFilter" aria-label="项目分类">'+projectOpts()+'</select>'+controls+'</div></div>'}
+function stat(label,value,sub,icon){return '<div class="stat"><div class="stat-label">'+label+'<span class="stat-icon">'+icon+'</span></div><div class="value">'+value+'</div><small>'+sub+'</small></div>'}
+function filteredSearch(){return '<input class="search" id="search" placeholder="搜索材料、供应商或单号" value="'+esc(search)+'">'}
+function render(){
+ $('#crumb').textContent=labels[view];$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ const rs=visible(),ms=catalog(rs),buyers=rs.filter(purchase),totalSpent=buyers.reduce((n,i)=>n+total(i),0),vendorCount=new Set(rs.map(i=>norm(i.vendor))).size;
+ let body='';
+ if(view==='overview'){
+ let comparisons=ms.filter(m=>m.change!==null).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,6),months=new Map();
+ for(let i of buyers){let k=i.date.slice(0,7);months.set(k,(months.get(k)||0)+total(i))}
+ let mo=[...months].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6).reverse(),mx=Math.max(1,...mo.map(m=>Math.max(0,m[1])));
+ body=heading('采购总览','统一管理所有材料订单，按项目分类查看。','<button class="secondary mobile-only" data-action="export">导出</button>')+
+ '<div class="stats">'+stat('已核实单据金额',money(totalSpent),'已确认发票、收据、付款汇总；不含未核实价格','$')+stat('历史记录',int(rs.length),'发票、订单、参考单价及付款汇总','▤')+stat('材料档案',int(ms.length),'按名称、规格、单位归类','▥')+stat('供应商',int(vendorCount),'采购来源','◫')+'</div>'+
+ '<div class="notice"><div><h2>云端台账：扫描或导入收据</h2><p>历史采购记录保存在云端。拍照上传新增收据，浏览器 OCR 自动识别材料和单价；确认后统一归档，并按同规格比较历史采购价。</p></div>'+button('拍照扫描新收据','scanReceipt','','primary')+button('导入 JSON','jsonImport','','secondary')+'</div>'+
+ '<div class="panels">'+block('月度实际采购','最近 6 个有采购记录的月份',mo.length?'<div class="cardbody"><div class="bars">'+mo.map(([m,n])=>'<div class="bar-row"><span>'+esc(m)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(0,n/mx*100)+'%"></div></div><span class="numeric">'+money(n)+'</span></div>').join('')+'</div></div>':empty('▥','暂无采购金额','已确认发票、收据和付款汇总将按记录日期汇总。'))+
+ block('价格变动','同规格、同单位，按已确认单价日期比较',comparisons.length?'<div class="tablewrap"><table><tbody>'+comparisons.map(m=>'<tr><td><strong>'+esc(m.material)+'</strong><small>'+esc(m.spec)+' · '+esc(m.unit)+'</small></td><td class="numeric">'+change(m.change)+'</td><td>'+button('查看','material',m.key)+'</td></tr>').join('')+'</tbody></table></div>':empty('↗','暂无可比较价格','至少需要两个不同日期的发票、订单或已核实单价记录。'),button('全部材料','nav','materials'))+'</div>'+
+ block('最近采购单据','按单据日期排列',rs.length?table(['单号 / 类型','供应商','日期','项目','明细','金额',''],rowsDocs(rs.slice(0,7))):empty('▤','还没有采购单据','上传或录入第一张收据，开始积累你的材料价格记录。',button('＋ 新增单据','add','','primary')),button('全部单据','nav','documents'));
+ }else if(view==='documents'){
+ let f=rs.filter(i=>!search||match(i,search));body=heading('采购单据','查看、修改和核对所有采购凭证。',filteredSearch()+'<select id="kindFilter"><option value="">所有类型</option>'+types.map(t=>'<option '+(kind===t?'selected':'')+'>'+t+'</option>').join('')+'</select>')+block('单据列表',f.length+' 份单据',f.length?table(['单号 / 类型','供应商','日期','项目','明细','金额',''],rowsDocs(f)):empty('▤','没有符合条件的单据','请修改筛选条件，或新增一份采购单据。',button('＋ 新增单据','add','','primary')));
+ }else if(view==='materials'){
+ let f=ms.filter(m=>!search||norm([m.material,m.spec,m.unit,...m.history.map(h=>h.vendor)].join(' ')).includes(norm(search)));body=heading('材料价格历史','所有材料统一归档；不同规格或计价单位独立统计。',filteredSearch())+block('材料档案',f.length+' 种材料',f.length?table(['材料 / 规格','单位','最新供应商','上次单价','最新单价','变动','记录'],rowsMat(f)):empty('▥','暂无材料档案','每次录入单据后，材料及单价会自动归档。'))+'<p class="subnote">价格变化使用有明确日期的发票、收据、采购订单与发票单价记录。历史参考价、价格区间、采购汇总和报价独立展示，不制造虚假价格波动。采购订单不等于已付款；付款汇总不计入材料单位价格。</p>';
+ }else{
+ let v=new Map();for(let i of rs){let k=norm(i.vendor);if(!v.has(k))v.set(k,{name:i.vendor,count:0,sum:0,materials:new Set()});let o=v.get(k);o.count++;if(purchase(i))o.sum+=total(i);i.items.forEach(x=>o.materials.add(x.material_key))}let vs=[...v.values()].filter(x=>!search||norm(x.name).includes(norm(search))).sort((a,b)=>b.sum-a.sum);body=heading('供应商','核对各供应商的采购金额和材料种类。',filteredSearch())+block('供应商列表',vs.length+' 家供应商',vs.length?table(['供应商','单据数','材料种类','实际采购金额',''],vs.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+x.count+'</td><td>'+x.materials.size+'</td><td class="numeric">'+money(x.sum)+'</td><td>'+button('查看单据','vendor',x.name)+'</td></tr>')):empty('◫','暂无供应商','录入采购单据即自动生成供应商记录。'));
+ }
+ if(vendor)body='<div class="section"><div class="notice"><strong>当前供应商：'+esc(vendor)+'</strong>'+button('清除供应商筛选','clearVendor','','secondary')+'</div>'+body+'</div>';else body='<div class="section">'+body+'</div>';
+ $('#content').innerHTML=body;
+ $('#projectFilter')?.addEventListener('change',e=>{project=e.target.value;render()});
+ $('#kindFilter')?.addEventListener('change',e=>{kind=e.target.value;render()});
+ $('#search')?.addEventListener('input',e=>{search=e.target.value;let pos=e.target.selectionStart;render();let s=$('#search');s.focus();s.setSelectionRange(pos,pos)});
+}
+async function load(){try{all=await api('documents');loaded=true;render()}catch(e){$('#content').innerHTML='<div class="section"><div class="card">'+empty('!','数据库连接失败',esc(e.message),button('重试','refresh','','primary'))+'</div></div>'}}
+function go(v){view=v;search='';kind='';vendor='';render()}
+const field=(label,name,value='',type='text',extra='')=>'<label class="field">'+label+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+extra+'></label>';
+function line(i={}){return '<div class="lineitem entryline"><input name="material" aria-label="材料名称" list="materialSuggestions" placeholder="Material" required value="'+esc(i.material||'')+'"><input name="spec" aria-label="规格" placeholder="规格 / 型号" value="'+esc(i.spec||'')+'"><input name="unit" aria-label="单位" placeholder="EA" list="unitSuggestions" required value="'+esc(i.unit||'EA')+'"><input name="quantity" aria-label="数量" type="number" min="0" step="any" required value="'+esc(i.quantity??1)+'"><input name="unit_price" aria-label="单价" type="number" min="0" step="any" required value="'+esc(i.unit_price??'')+'"><input name="line_total" aria-label="金额" type="number" min="0" step="any" placeholder="自动" value="'+esc(i.line_total??'')+'"><button type="button" data-action="removeLine" title="删除明细">×</button><input class="desc" name="original_description" aria-label="原始描述" placeholder="原始单据描述（可选）" value="'+esc(i.original_description||'')+'"><input type="hidden" name="price_range" value="'+esc(i.price_range?JSON.stringify(i.price_range):'')+'"><input type="hidden" name="historical_range" value="'+esc(i.historical_range?JSON.stringify(i.historical_range):'')+'"></div>'}
+function editor(i=null){
+ editId=i?.id||null;editRevision=i?.revision??null;$('#editorTitle').textContent=i?'编辑采购单据':'新增采购单据';$('#formError').textContent='';let ds=[...new Set(all.map(d=>d.vendor))],ps=[...new Set(all.map(d=>d.project).filter(Boolean))],ms=catalog(all);
+ $('#formbody').innerHTML='<div class="fieldgrid">'+field('供应商 *','vendor',i?.vendor,'text','required list="vendorSuggestions"')+field('单据编号 *','invoice_no',i?.invoice_no,'text','required')+field('日期 *','date',i?.date||today(),'date','required')+'<label class="field">单据类型<select name="kind">'+types.map(t=>'<option '+(i?.kind===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+field('项目分类（可选）','project',i?.project,'text','list="projectSuggestions" placeholder="不填写也可以"')+field('来源文件名（可选）','source',i?.source)+
+ '<label class="field wide">备注<textarea name="notes" rows="2" placeholder="折扣、特殊交付条件等">'+esc(i?.notes||'')+'</textarea></label></div>'+
+ '<div class="items-head"><h2>材料明细</h2><button type="button" class="secondary" data-action="addLine">＋ 添加一行</button></div><div class="itemscroll"><div class="lineitem labels"><span>材料名称 *</span><span>规格 / 型号</span><span>单位 *</span><span>数量 *</span><span>单价 USD *</span><span>金额 USD</span><span></span></div><div id="lines">'+(i?.items?.length?i.items:[{}]).map(line).join('')+'</div></div>'+
+ '<div class="fieldgrid">'+field('Tax / 税','tax',i?.tax??0,'number','min="0" step="any" required')+field('Freight / 运费','freight',i?.freight??0,'number','min="0" step="any" required')+'</div><div class="summarytotal">单据合计：<span id="formTotal">$0.00</span></div>'+
+ '<div class="attachment"><label class="field">原始收据 / PDF（可选）<small>目前仅保存原始文件名，请另行保存收据。</small><input id="attachment" type="file" disabled accept="application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif"></label>'+(i?.attachment_name?'<p>已有附件：'+esc(i.attachment_name)+'</p>':'')+'</div>'+
+ '<datalist id="vendorSuggestions">'+ds.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><datalist id="projectSuggestions">'+ps.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><datalist id="materialSuggestions">'+[...new Set(ms.map(m=>m.material))].map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><datalist id="unitSuggestions">'+['EA','LF','SF','SHEET','BOX','BAG','SET','PAIL','GAL','ROLL','BUNDLE'].map(x=>'<option value="'+x+'">').join('')+'</datalist>';
+ $('#editor').showModal();updateTotal();
+}
+function updateTotal(){if(!$('#formTotal'))return;let n=$$('.entryline').reduce((t,r)=>{let f=k=>r.querySelector('[name="'+k+'"]').value;return t+(f('line_total')!==''?Number(f('line_total')):Number(f('quantity'))*Number(f('unit_price')))},0);n+=Number($('#entryForm [name=tax]').value||0)+Number($('#entryForm [name=freight]').value||0);$('#formTotal').textContent=money(n)}
+function materialDetail(k){let m=catalog(visible()).find(x=>x.key===k)||catalog(all).find(x=>x.key===k);if(!m)return;let actual=m.actual,shown=m.latest||m.reference,low=actual.length?Math.min(...actual.map(x=>x.unit_price)):null,max=Math.max(1,...actual.map(x=>x.unit_price));$('#detailTitle').textContent=m.material+' · '+m.unit;$('#detailBody').innerHTML='<p>'+esc(m.spec||'规格未注明')+'</p><div class="detailgrid"><div class="detailmetric"><span>'+esc(shown?labelKind(shown.kind)+' · 最新或参考':'暂无单价')+'</span><strong>'+priceDisplay(shown)+'</strong></div><div class="detailmetric"><span>上一次已确认单价变动</span><strong>'+change(m.change)+'</strong></div><div class="detailmetric"><span>历史最低已确认单价</span><strong>'+(low===null?'—':price(low))+'</strong></div></div>'+(actual.length?'<h2>已确认单价趋势</h2><div class="history-bars">'+actual.slice(0,20).reverse().map(x=>'<div title="'+esc(x.date+' '+x.vendor+' '+price(x.unit_price))+'" style="height:'+Math.max(2,x.unit_price/max*100)+'%"></div>').join('')+'</div><p class="subnote">同供应商上一笔单价：'+(m.sameVendor?price(m.sameVendor.unit_price)+' ('+esc(m.sameVendor.date)+')':'暂无')+'</p>':'')+'<h2>全部价格与采购记录</h2>'+table(['日期','供应商','项目','单号 / 类型','数量','单价'],m.history.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.vendor)+'</td><td>'+esc(projectName(x.project))+'</td><td>'+button(esc(x.invoice_no),'document',x.docId)+'<small>'+esc(labelKind(x.kind))+'</small></td><td class="numeric">'+(priceOnly(x)?'—':int(x.quantity)+' '+esc(x.unit))+'</td><td class="numeric"><strong>'+priceDisplay(x)+'</strong></td></tr>'));if(!$('#detail').open)$('#detail').showModal()}
+function documentDetail(id){let i=all.find(x=>x.id===id);if(!i)return;$('#detailTitle').textContent=i.vendor+' · '+i.invoice_no;$('#detailBody').innerHTML='<p>'+esc(i.date)+' · '+esc(labelKind(i.kind))+' · '+esc(projectName(i.project))+'</p><div class="detailgrid"><div class="detailmetric"><span>已核实材料小计</span><strong>'+(priceOnly(i)?'—':i.kind==='Purchase Summary'&&subtotal(i)===0?'未核实':money(subtotal(i)))+'</strong></div><div class="detailmetric"><span>已记录税和运费</span><strong>'+(priceOnly(i)?'—':money(i.tax+i.freight))+'</strong></div><div class="detailmetric"><span>记录金额</span><strong>'+docAmount(i)+'</strong></div></div>'+table(['材料 / 规格','数量','单价','明细金额'],i.items.map(x=>'<tr><td><strong>'+esc(x.material)+'</strong><small>'+esc(x.spec)+' '+esc(x.original_description)+'</small></td><td class="numeric">'+(priceOnly(i)||i.kind==='Payment Summary'?'—':int(x.quantity)+' '+esc(x.unit))+'</td><td class="numeric">'+(i.kind==='Payment Summary'?'—':priceDisplay(x))+'</td><td class="numeric">'+(priceOnly(i)?'—':i.kind==='Purchase Summary'&&x.line_total===0?'未核实':money(x.line_total))+'</td></tr>'))+(i.notes?'<p>备注：'+esc(i.notes)+'</p>':'')+(i.source?'<p>来源：'+esc(i.source)+'</p>':'')+'<div class="actionrow">'+button('编辑单据','edit',id,'primary')+button('历史版本','cloudHistory',id,'secondary')+button('删除单据','delete',id,'danger')+'</div>';if(!$('#detail').open)$('#detail').showModal()}
+function guide(){ $('#detailTitle').textContent='如何录入新的收据';$('#detailBody').innerHTML='<ol class="help-list"><li>点击扫描收据，拍照或上传图片。</li><li>核对材料、单位、金额和历史匹配，再确认保存。</li><li>单据保存在云端；相同 App 账号在手机及电脑登录即可共享记录。</li></ol><p>也可以导入旧版 JSON 备份或手动录入。照片原件暂不存档。</p>'; $('#detail').showModal(); }
+function exportCSV(){let rs=visible().filter(i=>!search||match(i,search));const head=['Document','Type','Date','Vendor','Project','Material','Spec','Original Description','Quantity','Unit','Unit Price','Reference Low','Reference High','Line Total','Tax (document)','Freight (document)','Source'];let rows=[head];for(let i of rs){i.items.forEach((x,index)=>rows.push([i.invoice_no,i.kind,i.date,i.vendor,i.project,x.material,x.spec,x.original_description,priceOnly(i)||i.kind==='Payment Summary'?'':sign(i)*x.quantity,x.unit,i.kind==='Payment Summary'?'':x.unit_price,x.price_range?.[0]??'',x.price_range?.[1]??'',priceOnly(i)||i.kind==='Purchase Summary'&&x.line_total===0?'':sign(i)*x.line_total,index===0&&!priceOnly(i)?sign(i)*i.tax:'',index===0&&!priceOnly(i)?sign(i)*i.freight:'',i.source]))}let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+@-](?=\D)/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Material_Ledger_'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('已导出 '+rs.length+' 份单据')}
+$('#entryForm').addEventListener('input',updateTotal);$('#entryForm').addEventListener('submit',async e=>{e.preventDefault();let fd=new FormData(e.target),a=Object.fromEntries(fd);a.items=$$('.entryline').map(r=>Object.fromEntries([...r.querySelectorAll('input[name]')].map(x=>[x.name,x.value])));a.tax=Number(a.tax);a.freight=Number(a.freight);let file=$('#attachment').files[0];if(file&&file.size>20*1024*1024){$('#formError').textContent='附件不能超过 20 MB。';return}let b=$('#save');b.disabled=true;b.textContent='正在保存…';$('#formError').textContent='';try{let out=await api('documents'+(editId?'/'+editId:''),{method:editId?'PUT':'POST',headers:{'content-type':'application/json'},body:JSON.stringify(a)});if(false&&file){try{let form=new FormData();form.append('file',file);await api('documents/'+out.id+'/attachment',{method:'POST',body:form})}catch(err){toast('单据已保存，但附件上传失败：'+err.message);$('#editor').close();await load();return}}$('#editor').close();await load();toast('已保存 '+a.vendor+' #'+a.invoice_no)}catch(err){$('#formError').textContent=err.message}finally{b.disabled=false;b.textContent='保存单据'}});
+document.addEventListener('click',async e=>{let b=e.target.closest('[data-action]');if(!b)return;e.preventDefault();let action=b.dataset.action,id=b.dataset.id;switch(action){case'add':editor();break;case'nav':go(id);break;case'guide':guide();break;case'document':documentDetail(id);break;case'material':materialDetail(id);break;case'edit':$('#detail').close();editor(all.find(i=>i.id===id));break;case'delete':if(confirm('确定删除这份采购单据和所有明细？')){try{await api('documents/'+id,{method:'DELETE'});$('#detail').close();await load();toast('已删除单据')}catch(err){toast(err.message)}}break;case'vendor':view='documents';vendor=id;kind='';search='';render();break;case'clearVendor':vendor='';render();break;case'refresh':load();break;case'addLine':$('#lines').insertAdjacentHTML('beforeend',line());updateTotal();break;case'removeLine':if($$('.entryline').length>1)b.closest('.entryline').remove();else toast('至少保留一项材料');updateTotal();break;case'export':exportCSV();break}});
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.view));$('#add').onclick=()=>editor();$('#refresh').onclick=()=>load();$('#export').onclick=exportCSV;$('#close').onclick=$('#cancel').onclick=()=>$('#editor').close();$('#detailClose').onclick=()=>$('#detail').close();
+
+const example={vendor:"Vendor name",invoice_no:"INV-001",date:"2026-12-15",kind:"Invoice",project:"",tax:0,freight:0,source:"invoice.pdf",items:[{material:"Metal Stud",spec:"2×4 10 ft 20ga",unit:"EA",quantity:10,unit_price:2.5,original_description:"Original material line"}]};
+function importDialog(){ $('#detailTitle').textContent='导入 ChatGPT 提取的采购记录';$('#detailBody').innerHTML='<p>将这段格式交给 ChatGPT，让它根据收据准确提取。请核对数据后粘贴 JSON；支持单个对象、数组和本地备份。</p><textarea readonly rows="8" style="width:100%">'+esc(JSON.stringify(example,null,2))+'</textarea><label class="field">粘贴 JSON<textarea id="importJSON" rows="8" placeholder="粘贴 ChatGPT 返回的 JSON"></textarea></label><div class="actionrow"><button class="primary" id="doImport">导入记录</button><button class="secondary" id="copyFormat">复制格式</button><input type="file" id="importFile" accept=".json,application/json"></div><p class="error" id="importError"></p>';$('#detail').showModal();$('#copyFormat').onclick=async()=>{try{await navigator.clipboard.writeText('请根据收据按这个 JSON 格式提取，保留原始描述，无法确认的数据问我，不要猜测。格式：'+JSON.stringify(example));toast('已复制格式')}catch{toast('请手动复制示例格式')}};$('#importFile').onchange=async e=>{if(e.target.files[0])$('#importJSON').value=await e.target.files[0].text()};$('#doImport').onclick=async()=>{try{let obj=JSON.parse($('#importJSON').value);let docs=Array.isArray(obj)?obj:obj.documents||[obj];let validation=docs.map(normalize);let added=0,dups=0,failed=[];for(let d of validation){try{await api('documents',{method:'POST',body:JSON.stringify(d)});added++}catch(err){if(err.status===409)dups++;else{failed.push(d.invoice_no+': '+err.message);break}}}if(failed.length){await load();throw Error('已导入 '+added+' 份，跳过 '+dups+' 份；部分未导入：'+failed.join('; ')+'。可以重新导入同一文件，已保存记录会自动跳过。')}$('#detail').close();await load();toast('导入 '+added+' 份单据；跳过 '+dups+' 份重复单据')}catch(e){$('#importError').textContent=e.message}}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-action=jsonImport]'))importDialog()});
+$('#backup').onclick=()=>{let d=getLocal(),u=URL.createObjectURL(new Blob([JSON.stringify({documents:d},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='Material_Ledger_backup_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('已导出完整备份')};
+
+/* Material Ledger receipt scanner: OCR text parsing and conservative matching.
+   Image recognition is browser-side using a pinned Tesseract.js release. */
+const OCR_VERSION='6.0.1';
+const OCR_SCRIPT='https://cdn.jsdelivr.net/npm/tesseract.js@'+OCR_VERSION+'/dist/tesseract.min.js';
+const receiptKinds=['Receipt','Invoice','Purchase Order','Quotation','Credit'];
+const scanUnits=['EA','LF','SF','SHEET','BOX','CARTON','BAG','SET','PAIL','GAL','ROLL','BUNDLE','CAN','PAIR','FT','LB','LOT'];
+const unitAliases={each:'EA',ea:'EA',pc:'EA',pcs:'EA',piece:'EA',pieces:'EA',lf:'LF',sf:'SF',sqft:'SF',sheet:'SHEET',sheets:'SHEET',box:'BOX',boxes:'BOX',bx:'BOX',ctn:'CARTON',carton:'CARTON',cartons:'CARTON',bag:'BAG',bags:'BAG',set:'SET',sets:'SET',pail:'PAIL',pails:'PAIL',gal:'GAL',gallon:'GAL',roll:'ROLL',rolls:'ROLL',bundle:'BUNDLE',bundles:'BUNDLE',can:'CAN',pair:'PAIR',ft:'FT',lb:'LB',lot:'LOT'};
+const vendorAliases=[
+ {name:'T&K Trading NY Corp',rx:/\bt\s*&\s*k\b|\bt\s*and\s*k\b|t\s*k\s+trading/i},
+ {name:'Santree Supply Corp',rx:/\bsantree\b/i},
+ {name:'Sherwin-Williams',rx:/sherwin[\s-]*williams/i},
+ {name:'ARCH',rx:/\barch\b(?:\s*(?:building|supply|material|lumber))?/i},
+ {name:'Home Depot',rx:/\b(?:the\s+)?home\s*depot\b/i},
+ {name:'Spartan Surfaces',rx:/\bspartan\s+surfaces\b/i},
+ {name:'Flooring Inc.',rx:/\bflooring\s+inc\b/i},
+ {name:'Signature Plumbing',rx:/\bsignature\s+plumbing\b/i},
+ {name:'Lowe’s',rx:/\blowe['’]?s\b/i},
+ {name:'Grainger',rx:/\bgrainger\b/i},
+ {name:'Fastenal',rx:/\bfastenal\b/i}
+];
+function scanWord(s){return String(s??'').normalize('NFKC').toLowerCase().replace(/[“”"]/g,' in ').replace(/[‘’']/g,' ft ').replace(/[×✕]/g,' x ').replace(/[^a-z0-9.\-]+/g,' ').trim().replace(/\s+/g,' ')}
+function scanVendorKey(s){const raw=String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');for(const v of vendorAliases)if(v.rx.test(s))return v.name.toLowerCase().replace(/[^a-z0-9]/g,'');return raw.replace(/(?:corporation|corp|incorporated|inc|llc)$/,'')}
+function scanInvoiceKey(s){return String(s??'').toUpperCase().replace(/^(?:INV(?:OICE)?|S\.?O\.?|PO|RECEIPT|ORDER)[\s#:\-]+/,'').replace(/[^A-Z0-9]/g,'')}
+function scanUnit(s){return unitAliases[String(s??'').toLowerCase()]||String(s??'').toUpperCase()}
+function scanMoney(s){const a=String(s??'').replace(/[,$Tt*\s]/g,'').replace(/^\((.*)\)$/,'-$1');return /^-?\d+(\.\d+)?$/.test(a)&&Number.isFinite(+a)?Math.abs(+a):null}
+function scanDate(s){
+ let x=String(s??'').match(/\b(20\d{2})[-/\.](\d{1,2})[-/\.](\d{1,2})\b/),y,m,d;
+ if(x){[,y,m,d]=x}else{ x=String(s??'').match(/\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2}|20\d{2})\b/);if(!x)return '';[,m,d,y]=x;if(y.length===2)y='20'+y}
+ let iso=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+ try{return new Date(iso+'T00:00:00Z').toISOString().slice(0,10)===iso?iso:''}catch{return ''}
+}
+const moneyTail=/(?:^|\s)(\(?-?\$?\s*\d[\d,]*\.\d{2,4}\)?[Tt*]?)\s*$/;
+const moneyMatches=s=>[...String(s).matchAll(/(?:\$\s*)?\d[\d,]*\.\d{2,4}(?![\d%])/g)].map(x=>scanMoney(x[0])).filter(x=>x!==null);
+function extractTail(s){let m=String(s).match(moneyTail);return m?{value:scanMoney(m[1]),prefix:String(s).slice(0,m.index).trim(),raw:m[1].trim()}:null}
+function scanSummaryType(s){
+ let t=String(s).trim().toLowerCase().replace(/^(?:co|item)\s+/,'');
+ if(/^(?:sub\s*total|merchandise\s+total|materials?\s+total|net\s+sales)\b/.test(t))return 'subtotal';
+ if(/^(?:(?:ny\s+state|state|local|other|sales|total)\s+tax(?:es)?|tax(?:es)?)\b(?!able)/.test(t)||/^sales\s+tax/i.test(t))return 'tax';
+ if(/^(?:freight(?:\s+charge)?|shipping(?:\s*(?:&|and)\s*handling)?|delivery\s+(?:fee|charge)|warehouse\s+drop\s+charge|(?:misc(?:ellaneous)?\s+hardware\s+)?in[-\s]?bound\s+freight)\b/.test(t))return 'freight';
+ if(/^(?:grand\s+total|total\s+(?:amount|price|due|sale|sales|charge|with\s+tax)|invoice\s+total|order\s+total|total\s*$|total\s*[:$\d]|amount\s+due)\b/.test(t)||/^total\s*[:$\d]/.test(t))return 'total';
+ return '';
+}
+function scanSkip(s){return /^(?:bill\s+to|ship\s+to|sold\s+to|remit\s+to|date\b|invoice(?:\s+(?:no|number|#|date)|\s*$)|sales\s+order(?:\s+(?:no|number|#)|\s*$)|s\.?o\.?\s*(?:no|number|#)|purchase\s+order|order\s*(?:#|no\.|date)|receipt\s*(?:#|no\.|date)|customer\s*(?:#|no|number|name)|job\s*site|ship\s*date|qty\s+|description\b|item\s+(?:description|code|qty)|payment\s+method|change\s*(?:due|$)|balance\s+due|cash\b|visa\b|mastercard\b|amex\b|credit\s+card|card\s+ending|tender\b|auth\s+code|tel\s*[:#]|phone\s*[:#]|fax\s*[:#]|www\.|https?:|page\s+\d|thank\s+you|terms\s+and\s+conditions|discount\b|savings\b|return\s+policy|store\s+policy)/i.test(s.trim())}
+function parseReceiptLine(line,pending=''){
+ const last=extractTail(line);if(!last||last.value===null)return null;
+ let amount=last.value,body=last.prefix,amountPrinted=true,unit='',quantity='',unit_price='',desc='',flags=[];
+ let second=extractTail(body);
+ const tailQ=/(?:^|\s)(\d[\d,]*(?:\.\d+)?)\s*(EA|EACH|PCS?|PIECES?|LF|SF|SQFT|SHEETS?|BOX(?:ES)?|BX|CTN|CARTONS?|BAGS?|SETS?|PAILS?|GAL(?:LON)?|ROLLS?|BUNDLES?|CANS?|PAIR|FT|LB|LOT)?\s*(?:@|x)?\s*$/i;
+ const leadQ=/^(\d{1,4}(?:\.\d+)?)\s+(EA|EACH|PCS?|PIECES?|LF|SF|SQFT|SHEETS?|BOX(?:ES)?|BX|CTN|CARTONS?|BAGS?|SETS?|PAILS?|GAL(?:LON)?|ROLLS?|BUNDLES?|CANS?|PAIR|FT|LB|LOT)\s+(.+)$/i;
+ function parseQ(t){
+  let q=t.match(tailQ);if(q){let n=Number(q[1].replace(/,/g,'')),d=t.slice(0,q.index).trim();let before=d.match(/(?:^|\s)(EA|EACH|PCS?|PIECES?|LF|SF|SQFT|SHEET|BOX|BX|CTN|CARTON|BAG|SET|PAIL|GAL|ROLL|BUNDLE|CAN|PAIR|FT|LB|LOT)$/i);let u=q[2];if(!u&&before){u=before[1];d=d.slice(0,before.index).trim()}if(n>0&&n<=1000000&&(d||pending))return {n,unit:u?scanUnit(u):'',d:d||pending}}
+  let l=t.match(leadQ);if(l)return {n:+l[1],unit:scanUnit(l[2]),d:l[3]};return null;
+ }
+ if(second){
+  let q=parseQ(second.prefix);
+  if(!q){let lead=second.prefix.match(/^(\d{1,4}(?:\.\d+)?)\s+(.+)$/);if(lead&&Math.abs(Number(lead[1])*second.value-amount)<.051&&/[A-Za-z]/.test(lead[2])){q={n:+lead[1],unit:'',d:lead[2]};flags.push('Leading quantity inferred from printed arithmetic; verify.');}}
+  if(!q&&/^\d+(?:\.\d+)?\s*(?:EA|BAG|BOX|LF|SF|PAIL|ROLL|SHEET)?$/i.test(second.prefix)&&pending){let x=second.prefix.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);q={n:+x[1],unit:x[2]?scanUnit(x[2]):'',d:pending}}
+  if(q){quantity=q.n;unit=q.unit;unit_price=second.value;desc=q.d;if(Math.abs(round(quantity*unit_price)-amount)>.03)flags.push('Printed quantity × unit price does not match the line amount.');}
+  else{desc=second.prefix||pending;unit_price=second.value;let ratio=unit_price>0?amount/unit_price:NaN;if(Number.isFinite(ratio)&&ratio>=1&&ratio<=100000&&Math.abs(ratio-Math.round(ratio))<.002){quantity=Math.round(ratio);flags.push('Quantity derived from printed amount ÷ unit price; verify.')}else flags.push('Quantity not identified.')}
+ }else{
+  let at=body.match(/^(.*?)\s+(\d[\d,]*(?:\.\d+)?)\s*(EA|LF|SF|BAG|BOX|PAIL|ROLL|SHEET|PCS?)?\s*[@]\s*$/i);
+  if(at&&at[1].trim()){desc=at[1].trim();quantity=Number(at[2].replace(/,/g,''));unit=at[3]?scanUnit(at[3]):'';unit_price=amount;amount=round(quantity*unit_price);amountPrinted=false;flags.push('Line amount calculated from explicit quantity @ rate.')}
+  else{let q=parseQ(body);if(q&&q.unit){desc=q.d;quantity=q.n;unit=q.unit;unit_price=round(amount/quantity*10000)/10000;flags.push('Rate derived from printed line amount ÷ quantity; verify.')}else{desc=body||pending;flags.push('Only a line amount was identified; verify quantity and unit price.')}}
+ }
+ desc=String(desc).trim().replace(/^\s*(?:CO|ITEM)\s+/i,'').replace(/\s+/g,' ');
+ if(!desc||desc.length<2||!/[A-Za-z\u3400-\u9fff]/.test(desc)||scanSkip(desc)||scanSummaryType(desc))return null;
+ if(!unit)flags.push('Unit not identified. Choose the unit printed on the receipt.');
+ return {material:desc.slice(0,240),spec:'',unit,quantity,unit_price,line_total:amount,original_description:line.slice(0,1000),printed:amountPrinted,flags,matchKey:''}
+}
+function parseReceiptText(text,existing=[]){
+ let lines=String(text??'').normalize('NFKC').replace(/\r/g,'').split('\n').map(s=>s.replace(/[|¦]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+ let header=lines.slice(0,40).join('\n'),vendor='',vendorConfidence='unknown',date='',invoice_no='',kind='Receipt',projectName='',tax=null,freight=null,total=null,subtotal=null,flags=[],items=[];
+ const first=lines.slice(0,18).join('\n');
+ for(const alias of vendorAliases)if(alias.rx.test(first)){vendor=alias.name;vendorConfidence='known';break}
+ if(!vendor){const names=[...new Set(existing.map(d=>d.vendor).filter(v=>v&&v.length>=4&&!/历史|未记录|historical|unspecified/i.test(v)))].sort((a,b)=>b.length-a.length);const head=scanWord(first);let found=names.find(v=>head.includes(scanWord(v)));if(found){vendor=found;vendorConfidence='known'}}
+ if(!vendor){let candidate=lines.slice(0,7).find(s=>s.length>=3&&s.length<=62&&/[A-Za-z\u3400-\u9fff]/.test(s)&&!/^\d|^[-*#]|receipt|invoice|sales\s+order|quotation|statement|customer\s+copy|order|bill\s+to|ship\s+to|thank|phone|fax|cashier|tel\b|@|https?:/i.test(s));if(candidate){vendor=candidate;vendorConfidence='suggested';flags.push('供应商名称为 OCR 候选，请核对。')}}
+ if(!vendor)flags.push('没有识别到供应商，请填写。');
+ for(let [i,l] of lines.slice(0,45).entries()){if(/\b(?:invoice\s+date|order\s+date|receipt\s+date|^date\b|transaction\s+date)\b/i.test(l)){date=scanDate(l)||scanDate(lines[i+1]);if(date)break}}
+ if(!date){for(let l of lines.slice(0,32)){if(/due\s+date|ship\s+date|expir/i.test(l))continue;date=scanDate(l);if(date)break}}if(!date)flags.push('未识别到单据日期，请填写。');
+ if(/\bcredit\s+memo\b|\bcredit\s+note\b|\brefund\s+receipt\b/i.test(header))kind='Credit';
+ else if(/\b(?:quotation|estimate|quote)\b/i.test(lines.slice(0,8).join('\n'))&&!/invoice\s*(?:#|no\.)/i.test(header))kind='Quotation';
+ else if(/\b(?:sales\s+order|purchase\s+order|s\.?o\.?\s*no\.?|order\s*#)\b/i.test(header)&&!/\binvoice\s*(?:#|no\.|number|:)/i.test(header))kind='Purchase Order';
+ else if(/\binvoice\b/i.test(lines.slice(0,16).join('\n')))kind='Invoice';
+ const idPattern=/(?:\binvoice|\breceipt|\bsales\s+order|\bs\.?\s*o\.?|\border|\btransaction|\bticket|\bcredit\s+memo)\s*(?:(?:no\.?|number|#|num\.?|id)\s*[:#.]?\s*|:\s*)([A-Z0-9][A-Z0-9._\/-]{1,39})?/i;
+ const strictId=s=>s&&/\d/.test(s)&&!/^(?:\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|20\d{2}-\d{2}-\d{2})$/.test(s)&&s.length<=40;
+ for(let i=0;i<Math.min(lines.length,50);i++){let a=lines[i].match(idPattern);if(a){let guess=a[1]||lines[i+1]?.match(/^([A-Z0-9][A-Z0-9._\/-]{1,39})\s*$/i)?.[1];if(strictId(guess)){invoice_no=guess;break}}}
+ if(!invoice_no){for(let i=0;i<Math.min(lines.length,25);i++){let a=lines[i].match(/^\s*(?:invoice|receipt|sales\s+order|order)\s+([A-Z0-9][A-Z0-9._\/-]{1,39})\s*$/i);if(a&&strictId(a[1])){invoice_no=a[1];break}}}if(!invoice_no)flags.push('未识别到单据编号；没有单号时可生成明确标记的本地编号。');
+ {const available=[...new Set(existing.map(d=>d.project).filter(Boolean))];for(let known of available){if(known.length>2&&String(text).toLowerCase().includes(known.toLowerCase())){projectName=known;break}}}
+ let pending='',sawTotals=false;let taxes=[],freights=[],totalCandidates=[];
+ for(let i=0;i<lines.length;i++){
+  const l=lines[i],st=scanSummaryType(l);
+  if(st){
+   let vals=moneyMatches(l),amount=vals.at(-1);if(amount===undefined&&i+1<lines.length&&/^\s*\$?\s*\d[\d,]*\.\d{2,4}\s*$/.test(lines[i+1])){amount=scanMoney(lines[++i])}
+   if(amount!==undefined&&amount!==null){if(st==='subtotal')subtotal=amount;if(st==='tax')taxes.push({label:l.toLowerCase().replace(/^(?:co|item)\s+/,''),amount});if(st==='freight')freights.push({label:l.toLowerCase().replace(/^(?:co|item)\s+/,''),amount});if(st==='total'){let priority=/grand\s+total|total\s+amount|invoice\s+total|order\s+total/i.test(l)?3:/total\s+price/i.test(l)?1:2;totalCandidates.push({amount,priority});sawTotals=true}}
+   pending='';continue
+  }
+  if(scanSkip(l)||vendor&&scanWord(l)===scanWord(vendor)||scanDate(l)&&l.length<20||/^[-=_*\s]{3,}$/.test(l)){pending='';continue}
+  if(sawTotals&&/amount\s+paid|cash|charge|due|card|balance|tax|payment|refund/i.test(l)){pending='';continue}
+  const cand=parseReceiptLine(l,pending);
+  if(cand){items.push(cand);pending='';continue}
+  if(/[A-Za-z\u3400-\u9fff]/.test(l)&&l.length>=3&&l.length<=180&&!scanSkip(l)&&!/\d[\d,]*\.\d{2}\s*$/.test(l)&&!/\b(?:ny\s+\d{5}|phone|email|street\b|\d{3}[- ]\d{3}[- ]\d{4})/i.test(l))pending=l;else pending='';
+ }
+ if(taxes.length){let finalTax=taxes.find(x=>/^total\s+tax/i.test(x.label));tax=finalTax?finalTax.amount:round(taxes.reduce((n,x)=>n+x.amount,0))}
+ if(freights.length)freight=round(freights.reduce((n,x)=>n+x.amount,0));
+ if(totalCandidates.length){let p=Math.max(...totalCandidates.map(t=>t.priority));total=totalCandidates.filter(t=>t.priority===p).at(-1).amount}
+ if(!items.length)flags.push('没有可靠识别到材料明细；请从 OCR 文本手动添加行。');
+ if(items.length>150){items=items.slice(0,150);flags.push('识别超过 150 行，已截取前 150 项。请拆分单据。')}
+ if(lines.some(x=>/^(?:discount|savings|coupon|return|credit)\b/i.test(x)))flags.push('单据可能含折扣、退款或其他调整，请核对合计。');
+ if(total===null)flags.push('未识别到印刷合计，要人工核对金额。');
+ return {vendor,vendorConfidence,invoice_no,date,kind,project:projectName,tax,freight,printed_total:total,printed_subtotal:subtotal,items,flags}
+}
+function scanTokens(s){return scanWord(s).split(/\s+/).filter(t=>t&&!['in','ft','x','and','or','the','ea','each','piece','of','per','unit','us','co'].includes(t))}
+function matchReceiptMaterial(item,materials){
+ let input=scanWord([item.material,item.spec].filter(Boolean).join(' ')),raw=[...new Set(scanTokens(item.material+' '+item.spec))],set=new Set(raw);
+ const arr=[];
+ for(let m of materials){
+  let name=scanWord(m.material),both=scanWord(m.material+' '+m.spec),nt=[...new Set(scanTokens(m.material))],st=[...new Set(scanTokens(m.spec))];
+  if(!name||!nt.length)continue;
+  const exact=input===both||!m.spec&&input===name;const overlaps=nt.filter(t=>set.has(t)).length,ns=overlaps/nt.length,ss=st.length?st.filter(t=>set.has(t)).length/st.length:0;
+  const sameU=!item.unit||scanUnit(item.unit)===m.unit;
+  // Similar products with different specifications are suggestions only, never an automatic merge.
+  if(exact&&sameU&&(!item.spec||scanWord(item.spec)===scanWord(m.spec)||input===both)){arr.push({m,score:2,exact:true});continue}
+  if(overlaps===0||ns<.34)continue;
+  let score=ns*.72+ss*.25+(sameU?.03:0);if(score>=.34)arr.push({m,score,exact:false});
+ }
+ arr.sort((a,b)=>b.score-a.score||a.m.material.localeCompare(b.m.material));
+ return {exact:arr.filter(x=>x.exact).length===1?arr.find(x=>x.exact).m:null,suggestions:arr.slice(0,7).map(x=>x.m)};
+}
+function receiptComparison(item,docDate,docVendor,materials){
+ const k=[key(item.material),key(item.spec),unitKey(item.unit)].join('|');const m=materials.find(x=>x.key===k);
+ if(!m||!item.unit)return {label:'新材料或尚未匹配',type:'new'};
+ if(item.unit_price===''||item.unit_price==null||!Number.isFinite(Number(item.unit_price)))return {label:'已匹配 · 等待单价',type:'matched'};
+ const p=Number(item.unit_price);let previous=docDate?m.actual.find(x=>x.date<docDate):null;
+ if(previous){let pct=previous.unit_price>0?(p/previous.unit_price-1)*100:null;return {label:'上次 '+price(previous.unit_price)+' · '+previous.date,pct,type:'actual',vendor:previous.vendor}}
+ if(m.reference)return {label:'历史参考 '+priceDisplay(m.reference)+'（不计涨跌）',type:'reference'};
+ if(m.latest)return {label:'有价格记录 · 暂无更早日期可比较',type:'matched'};
+ return {label:'已匹配 · 暂无历史单价',type:'matched'};
+}
+function validateScanReceipt(d,existing=[]){
+ let errors=[],warnings=[],valid=[];
+ if(!d.vendor.trim())errors.push('供应商不能为空。');
+ if(!d.invoice_no.trim())errors.push('单据编号不能为空。');
+ if(!d.date||scanDate(d.date)!==d.date)errors.push('请输入有效单据日期。');
+ if(!receiptKinds.includes(d.kind))errors.push('请选择单据类型。');
+ if(!d.items.length)errors.push('至少保留一条材料明细。');
+ if(d.items.length>150)errors.push('单据最多 150 行，请拆分。');
+ d.items.forEach((x,i)=>{
+  const n=i+1,q=Number(x.quantity),p=Number(x.unit_price),a=x.line_total===''||x.line_total==null?round(q*p):Number(x.line_total);
+  if(!x.material.trim()||!x.unit.trim()||x.quantity===''||!Number.isFinite(q)||q<=0||x.unit_price===''||!Number.isFinite(p)||p<0||!Number.isFinite(a)||a<0){errors.push('第 '+n+' 行缺少材料、单位、数量或有效单价/金额。');return}
+  if(Math.abs(round(q*p)-a)>.03)warnings.push('第 '+n+' 行单价 × 数量与金额不符。');
+  valid.push({...x,quantity:q,unit_price:p,line_total:a});
+ });
+ const tax=d.tax===''?0:Number(d.tax),freight=d.freight===''?0:Number(d.freight);
+ if(!Number.isFinite(tax)||tax<0||!Number.isFinite(freight)||freight<0)errors.push('税额及运费必须为非负数。');
+ let sub=round(valid.reduce((n,x)=>n+x.line_total,0)),total=round(sub+tax+freight);
+ const totalKnown=d.printed_total!==''&&d.printed_total!=null&&Number.isFinite(Number(d.printed_total));
+ const subtotalKnown=d.printed_subtotal!==''&&d.printed_subtotal!=null&&Number.isFinite(Number(d.printed_subtotal));
+ if(totalKnown&&Math.abs(total-Number(d.printed_total))>.03)warnings.push('台账合计 '+money(total)+' 与收据印刷合计 '+money(d.printed_total)+' 不一致。');
+ if(subtotalKnown&&Math.abs(sub-Number(d.printed_subtotal))>.03)warnings.push('材料小计 '+money(sub)+' 与收据印刷小计 '+money(d.printed_subtotal)+' 不一致。');
+ if(!totalKnown)warnings.push('没有可核对的印刷总额；请确认手动计算结果。');
+ const dup=existing.find(x=>scanVendorKey(x.vendor)===scanVendorKey(d.vendor)&&scanInvoiceKey(x.invoice_no)===scanInvoiceKey(d.invoice_no)&&scanInvoiceKey(d.invoice_no)&& (x.kind===d.kind||['Invoice','Receipt'].includes(x.kind)&&['Invoice','Receipt'].includes(d.kind)));
+ if(dup)errors.push('疑似重复单据：'+dup.vendor+' #'+dup.invoice_no+'（'+labelKind(dup.kind)+'）已存在。');
+ if(d.scan_fingerprint&&existing.some(x=>x.scan_fingerprint===d.scan_fingerprint))errors.push('这张收据照片已经扫描保存过。');
+ return {errors,warnings,valid,sub,total,tax,freight,totalKnown}
+}
+
+let scanState=null,scanJob=0,scanWorker=null,ocrLoading=null;
+const sq=s=>document.querySelector('#scanDialog '+s);
+const scanText=(s)=>String(s??'');
+function freshScan(){return {file:null,fileUrl:'',rotation:0,text:'',running:false,source:'',fingerprint:'',doc:null,materials:catalog(getLocal()),flagLines:[]}}
+function clearScanImage(){if(scanState?.fileUrl)URL.revokeObjectURL(scanState.fileUrl);if(scanState)scanState.fileUrl=''}
+function closeScanner(){scanJob++;if(scanWorker){const w=scanWorker;scanWorker=null;Promise.resolve(w.terminate()).catch(()=>{})}clearScanImage();scanState=null;if($('#scanDialog').open)$('#scanDialog').close()}
+function scanStatus(message,progress=null,error=false){let s=sq('#scanStatus'),p=sq('#scanProgress');if(s){s.textContent=message;s.classList.toggle('error',!!error)}if(p){p.hidden=progress===null;if(progress!==null)p.value=Math.min(100,Math.max(0,progress))}}
+function scanner(){
+ if($('#scanDialog').open)return;scanState=freshScan();
+ sq('#scanBody').innerHTML='<div class="scanner-intro"><div><h2>扫描收据</h2><p>拍一张清晰的收据照片，自动识别材料和价格。确认规格及单价后保存到统一台账。</p></div><span class="scan-tag">本机识别</span></div>'+
+ '<div class="scan-upload-grid"><div class="scan-upload"><div class="scan-upload-icon" aria-hidden="true">▤</div><strong>选择收据照片</strong><span>JPG、PNG 或浏览器支持的照片格式</span><div class="actionrow scan-picker"><label class="primary scan-file-btn">拍照<input type="file" id="scanCamera" accept="image/*" capture="environment"></label><label class="secondary scan-file-btn">上传照片<input type="file" id="scanGallery" accept="image/*"></label></div><p class="subnote">照片在设备上识别；首次使用需要联网下载 OCR 引擎。保留原始文件备查。</p></div>'+
+ '<div class="scan-preview" id="scanPreview"><div class="scan-empty-img">照片预览</div><img id="scanImage" alt="待扫描的收据" hidden><div class="scan-tools" id="scanTools" hidden><button type="button" class="secondary" id="scanRotate">↻ 旋转 90°</button><label class="scan-mini-field">识别布局<select id="scanMode"><option value="3">自动</option><option value="6">单列 / 表格</option><option value="11">稀疏文字</option></select></label><button type="button" class="secondary" id="scanRestart">重新扫描</button></div></div></div>'+
+ '<div class="scan-statusbar"><div id="scanStatus" aria-live="polite">等待照片。也可直接粘贴收据文字。</div><progress id="scanProgress" max="100" value="0" hidden></progress></div>'+
+ '<details id="scanRawDetails" class="scan-details"><summary>查看或更正 OCR 原文</summary><label class="field"><small>如果自动识别失败，粘贴手机的 Live Text、扫描仪或 ChatGPT 提取的文字，再点击解析。</small><textarea id="scanRaw" rows="7" placeholder="粘贴原始收据文字，例如：Metal Stud 2x4 10ft 10 EA 3.75 37.50"></textarea></label><button class="secondary" type="button" id="scanParse">解析文字并生成明细</button></details>'+
+ '<div id="scanReview" hidden></div>';
+ sq('#scanCamera').onchange=e=>{if(e.target.files?.[0])handleScanFile(e.target.files[0]);e.target.value=''};
+ sq('#scanGallery').onchange=e=>{if(e.target.files?.[0])handleScanFile(e.target.files[0]);e.target.value=''};
+ sq('#scanRotate').onclick=()=>{if(!scanState?.file)return;scanState.rotation=(scanState.rotation+90)%360;sq('#scanImage').style.transform='rotate('+scanState.rotation+'deg)';scanStatus('已旋转照片。点击“重新扫描”识别新的方向。')};
+ sq('#scanRestart').onclick=()=>{if(scanState?.file&&!scanState.running)startReceiptOCR()};
+ sq('#scanParse').onclick=()=>{if(!scanState)return;const t=sq('#scanRaw').value;if(!t.trim()){scanStatus('请先扫描照片或粘贴收据文字。',null,true);return}scanState.text=t;applyScannedText(t)};
+ sq('#scanRaw').addEventListener('input',()=>{if(scanState)scanState.text=sq('#scanRaw').value});
+ $('#scanDialog').showModal();
+}
+async function fingerprintPhoto(f){
+ try{const a=await f.arrayBuffer();if(globalThis.crypto?.subtle){let h=await crypto.subtle.digest('SHA-256',a);return 'sha256:'+Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('')}
+ let p=2166136261,b=new Uint8Array(a);for(let i=0;i<b.length;i++){p^=b[i];p=Math.imul(p,16777619)}return 'file-'+b.length+'-'+(p>>>0).toString(16);
+ }catch{return ''}
+}
+async function handleScanFile(file){
+ if(!scanState)return;
+ if(file.size>30*1024*1024){scanStatus('照片超过 30 MB。请压缩后重试。',null,true);return}
+ if(!file.type.startsWith('image/')&&!/\.(jpe?g|png|webp|gif|bmp|heic|heif|tiff?)$/i.test(file.name)){scanStatus('请选择图片。PDF 请先截取收据页面。',null,true);return}
+ if(scanState.running){scanStatus('正在扫描，请完成或关闭后重新打开。');return}
+ clearScanImage();const state=scanState;state.file=file;state.source=file.name;state.rotation=0;state.fileUrl=URL.createObjectURL(file);state.doc=null;state.fingerprint='';
+ sq('#scanImage').src=state.fileUrl;sq('#scanImage').hidden=false;sq('#scanImage').style.transform='';sq('.scan-empty-img').hidden=true;sq('#scanTools').hidden=false;sq('#scanReview').hidden=true;
+ scanStatus('正在准备照片…',0);
+ state.fingerprint=await fingerprintPhoto(file);if(scanState!==state)return;
+ if(state.fingerprint&&getLocal().some(x=>x.scan_fingerprint===state.fingerprint)){scanStatus('检测到这是已经保存过的收据照片。为防止重复，不会自动保存。',null,true)}
+ await startReceiptOCR()
+}
+function loadReceiptOCR(){
+ if(globalThis.Tesseract?.createWorker)return Promise.resolve(globalThis.Tesseract);
+ if(ocrLoading)return ocrLoading;
+ ocrLoading=new Promise((resolve,reject)=>{
+  let script=document.createElement('script'),done=false;
+  const finish=(error)=>{if(done)return;done=true;clearTimeout(timer);if(error){script.remove();ocrLoading=null;reject(error)}else resolve(globalThis.Tesseract)};
+  const timer=setTimeout(()=>finish(Error('OCR 引擎下载超时，请检查网络后重试。')),30000);
+  script.src=OCR_SCRIPT;script.async=true;script.crossOrigin='anonymous';script.onload=()=>globalThis.Tesseract?.createWorker?finish():finish(Error('OCR 库未能初始化。'));script.onerror=()=>finish(Error('无法连接 OCR 下载服务，请检查网络，或粘贴收据文字手动解析。'));document.head.appendChild(script)
+ });
+ return ocrLoading
+}
+function preprocessedReceipt(file,rotation){
+ return new Promise((resolve,reject)=>{
+  const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{try{let scale=Math.min(1,3000/Math.max(img.naturalWidth,img.naturalHeight)),iw=Math.max(1,Math.round(img.naturalWidth*scale)),ih=Math.max(1,Math.round(img.naturalHeight*scale));let c=document.createElement('canvas'),swap=rotation%180!==0;c.width=swap?ih:iw;c.height=swap?iw:ih;
+   const ctx=c.getContext('2d');if(!ctx)throw Error('浏览器不能处理图片。');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.translate(c.width/2,c.height/2);ctx.rotate(rotation*Math.PI/180);ctx.drawImage(img,-iw/2,-ih/2,iw,ih);resolve(c)
+  }catch(e){reject(e)}finally{URL.revokeObjectURL(u)}};
+  img.onerror=()=>{URL.revokeObjectURL(u);reject(Error('无法读取这张照片。请转换为 JPG 或 PNG 后重试。'))};img.src=u
+ })
+}
+function scanBusy(on){if(!scanState)return;scanState.running=on;for(const k of ['#scanRestart','#scanRotate','#scanMode','#scanParse','#scanCamera','#scanGallery']){let el=sq(k);if(el)el.disabled=on}}
+function timeLimit(p,ms,msg){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(msg)),ms)})]).finally(()=>clearTimeout(timer))}
+async function startReceiptOCR(){
+ if(!scanState||!scanState.file||scanState.running)return;let state=scanState,job=++scanJob,w=null,abandoned=false;scanBusy(true);let current=()=>scanState===state&&scanJob===job;
+ try{
+  scanStatus('正在加载 OCR 引擎（首次使用需下载模型）…',3);
+  const engine=await loadReceiptOCR();if(!current())return;
+  const canvas=await preprocessedReceipt(state.file,state.rotation);if(!current())return;
+  scanStatus('初始化英文收据识别…',8);
+  const create=engine.createWorker('eng',1,{logger:m=>{if(!current())return;let p=Number.isFinite(m.progress)?Math.round(m.progress*100):0;let status=String(m.status||'');if(status==='recognizing text')scanStatus('正在识别文字… '+p+'%',24+p*.76);else scanStatus('准备 OCR：'+status,Math.max(5,p*.24));}});
+  // A late worker is explicitly closed if this scan has been cancelled.
+  create.then(created=>{if(abandoned||!current())Promise.resolve(created.terminate()).catch(()=>{})}).catch(()=>{});
+  w=await timeLimit(create,120000,'OCR 初始化超时，请重新扫描。');if(!current()){await w.terminate();return}
+  scanWorker=w;
+  if(w.setParameters)await w.setParameters({tessedit_pageseg_mode:sq('#scanMode').value||'3',preserve_interword_spaces:'1'});
+  const result=await timeLimit(w.recognize(canvas),180000,'图片识别超时。请裁剪无关背景、重新拍摄或粘贴 OCR 文字。');if(!current())return;
+  const raw=String(result?.data?.text??'').trim();
+  if(!raw){scanStatus('没有识别到文字。请检查照片清晰度或更换布局后重扫。',null,true);sq('#scanRawDetails').open=true;return}
+  state.text=raw;sq('#scanRaw').value=raw;
+  scanStatus('文字识别完成，正在提取采购信息…',100);
+  applyScannedText(raw,Number(result?.data?.confidence));
+ }catch(e){if(current()){scanStatus('扫描未完成：'+(e?.message||e)+'；你仍可粘贴 OCR 原文并解析。',null,true);sq('#scanRawDetails').open=true}}
+ finally{abandoned=true;if(w){if(scanWorker===w)scanWorker=null;Promise.resolve(w.terminate()).catch(()=>{})}if(current())scanBusy(false)}
+}
+function applyScannedText(raw,confidence){
+ if(!scanState)return;let d=parseReceiptText(raw,getLocal());if(!d.project&&project&&project!=='__none')d.project=project;
+ d.tax=d.tax??'';d.freight=d.freight??'';d.printed_total=d.printed_total??'';d.printed_subtotal=d.printed_subtotal??'';
+ d.scan_fingerprint=scanState.fingerprint;d.source=scanState.source||'OCR text (manual)';d.notes='';
+ let ms=scanState.materials;
+ for(let item of d.items){let match=matchReceiptMaterial(item,ms);if(match.exact){item.material=match.exact.material;item.spec=match.exact.spec;if(!item.unit)item.unit=match.exact.unit;item.matchKey=match.exact.key;item.flags.push('已找到唯一完全匹配的历史材料；仍需确认。')}}
+ if(!d.items.length)d.items.push(blankScanLine());
+ scanState.doc=d;
+ scanState.flagLines=d.flags;
+ if(Number.isFinite(confidence)&&confidence<70)scanState.flagLines.push('OCR 整体置信度较低（'+confidence.toFixed(0)+'%），请仔细核对。');
+ scanStatus('已识别 '+(d.items.length===1&&!d.items[0].material?0:d.items.length)+' 条候选明细。请确认单据及材料后保存。');
+ renderScanReview();
+}
+function blankScanLine(){return {material:'',spec:'',unit:'',quantity:'',unit_price:'',line_total:'',original_description:'',printed:false,flags:[],matchKey:''}}
+const scanField=(label,k,val,type='text',extra='')=>'<label class="field">'+esc(label)+'<input data-sfield="'+k+'" type="'+type+'" value="'+esc(val??'')+'" '+extra+'></label>';
+function scanRow(r,i){
+ return '<div class="scan-row" data-ridx="'+i+'"><div class="scan-rowhead"><strong>材料 '+(i+1)+'</strong><button class="iconbtn scan-remove" title="移除材料" type="button" data-remove="'+i+'">×</button></div>'+
+ '<div class="scan-rowfields">'+
+ '<label>材料名称 *<input data-col="material" value="'+esc(r.material)+'" placeholder="例如 Metal Stud" list="scanMatNames"></label>'+
+ '<label>规格 / 型号<input data-col="spec" value="'+esc(r.spec)+'" placeholder="例如 2x4 10ft 25ga"></label>'+
+ '<label>单位 *<input data-col="unit" value="'+esc(r.unit)+'" placeholder="EA / LF / BAG" list="scanUnitNames"></label>'+
+ '<label>数量 *<input data-col="quantity" type="number" step="any" min="0" value="'+esc(r.quantity)+'"></label>'+
+ '<label>单价 USD *<input data-col="unit_price" type="number" step="any" min="0" value="'+esc(r.unit_price)+'"></label>'+
+ '<label>金额 USD<input data-col="line_total" type="number" step="any" min="0" value="'+esc(r.line_total)+'" placeholder="自动计算"></label></div>'+
+ '<div class="scan-match-row"><label class="field scan-match">匹配已有材料<select data-match="'+i+'"></select></label><div class="scan-compare" data-comp="'+i+'"></div></div>'+
+ '<details class="scan-line-source"><summary>原始文字与识别备注</summary><p>'+esc(r.original_description||'手动添加')+'</p>'+(r.flags?.length?'<ul>'+r.flags.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')+'</details></div>'
+}
+function renderScanReview(){
+ if(!scanState?.doc)return;const d=scanState.doc,rv=sq('#scanReview');
+ rv.hidden=false;const ds=[...new Set(getLocal().map(x=>x.vendor).filter(v=>v&&!/历史|未记录|historical/i.test(v)))],ps=[...new Set(getLocal().map(x=>x.project).filter(Boolean))];
+ rv.innerHTML='<div class="scan-review-head"><h2>核对识别结果</h2><p>保存前核对原件。模糊匹配只提供建议，选择历史材料后才按相同规格计算涨跌。</p></div>'+
+ (scanState.flagLines.length?'<div class="scan-flags"><strong>需要注意</strong><ul>'+scanState.flagLines.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')+
+ '<div class="fieldgrid scan-fields">'+scanField('供应商 *','vendor',d.vendor,'text','list="scanVendorNames"')+
+ scanField('单据编号 *','invoice_no',d.invoice_no)+'<label class="field">没有印刷单号<button class="secondary" type="button" id="scanLocalNo">生成本地扫描编号</button></label>'+
+ scanField('单据日期 *','date',d.date,'date')+
+ '<label class="field">单据类型<select data-sfield="kind">'+receiptKinds.map(x=>'<option value="'+x+'" '+(d.kind===x?'selected':'')+'>'+esc(labelKind(x))+' / '+x+'</option>').join('')+'</select></label>'+
+ scanField('项目（可选）','project',d.project,'text','list="scanProjectNames"')+'</div>'+
+ '<div class="scan-items-head"><h3>采购材料</h3><button type="button" class="secondary" id="scanAddRow">＋ 添加明细</button></div>'+
+ '<div id="scanRows">'+d.items.map(scanRow).join('')+'</div>'+
+ '<div class="fieldgrid scan-fields scan-totals">'+scanField('Tax 税额','tax',d.tax,'number','min="0" step="any" placeholder="未识别 / 0"')+scanField('Freight 运费','freight',d.freight,'number','min="0" step="any" placeholder="未识别 / 0"')+scanField('收据印刷小计','printed_subtotal',d.printed_subtotal,'number','min="0" step="any" placeholder="可留空"')+scanField('收据印刷合计','printed_total',d.printed_total,'number','min="0" step="any" placeholder="可留空"')+
+ '<label class="field wide">备注（可选）<textarea data-sfield="notes" rows="2" placeholder="折扣、特殊单位或其他信息">'+esc(d.notes||'')+'</textarea></label></div>'+
+ '<div id="scanValidation" class="scan-validation"></div>'+
+ '<label class="scan-confirm"><input type="checkbox" id="scanVerified"><span>已对照原始收据核对供应商、日期、规格、数量、单价及金额。</span></label>'+
+ '<label class="scan-confirm" id="scanExceptionWrap" hidden><input type="checkbox" id="scanException"><span>已核实上述差额或缺失合计，允许保存。系统会在备注中保留警告。</span></label>'+
+ '<div class="scan-savebar"><div><small>本次记录金额</small><strong id="scanCalculated">$0.00</strong></div><button type="button" class="primary" id="scanCommit">确认并更新台账</button></div>'+
+ '<datalist id="scanVendorNames">'+ds.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><datalist id="scanProjectNames">'+ps.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><datalist id="scanMatNames">'+[...new Set(scanState.materials.map(m=>m.material))].map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><datalist id="scanUnitNames">'+scanUnits.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>';
+ sq('#scanLocalNo').onclick=()=>{let d=scanState.doc;if(!d.invoice_no||confirm('替换已识别的单据编号？')){let suffix=scanState.fingerprint?.replace(/[^a-z0-9]/ig,'').slice(-12)||Math.random().toString(36).slice(2,10);d.invoice_no='LOCAL-SCAN-'+suffix.toUpperCase();sq('[data-sfield=invoice_no]').value=d.invoice_no;invalidateScanCheck();updateScanReview(false)}};
+ sq('#scanAddRow').onclick=()=>{if(scanState.doc.items.length>=150){toast('最多 150 行');return}scanState.doc.items.push(blankScanLine());renderScanReview()};
+ sq('#scanCommit').onclick=saveScannedReceipt;
+ sq('#scanVerified').onchange=()=>updateScanReview(false);
+ sq('#scanException').onchange=()=>updateScanReview(false);
+ rv.addEventListener('input',onScanReviewInput,{once:false});rv.addEventListener('change',onScanReviewChange,{once:false});rv.addEventListener('click',onScanReviewClick,{once:false});
+ updateScanReview(true);
+}
+function invalidateScanCheck(){if(sq('#scanVerified'))sq('#scanVerified').checked=false;if(sq('#scanException'))sq('#scanException').checked=false}
+function onScanReviewInput(e){
+ if(!scanState?.doc)return;const t=e.target,d=scanState.doc;
+ if(t.dataset.sfield){d[t.dataset.sfield]=t.value;invalidateScanCheck();updateScanReview(t.dataset.sfield==='date'||t.dataset.sfield==='vendor');return}
+ if(t.dataset.col){const row=t.closest('[data-ridx]'),r=d.items[Number(row.dataset.ridx)];if(!r)return;r[t.dataset.col]=t.value;if(['material','spec','unit'].includes(t.dataset.col))r.matchKey='';if(['quantity','unit_price'].includes(t.dataset.col)&&!r.printed){const q=Number(r.quantity),p=Number(r.unit_price);if(r.quantity!==''&&r.unit_price!==''&&q>=0&&p>=0&&Number.isFinite(q)&&Number.isFinite(p)){r.line_total=round(q*p);row.querySelector('[data-col=line_total]').value=r.line_total}}if(t.dataset.col==='line_total')r.printed=t.value!=='';invalidateScanCheck();updateScanReview(['material','spec','unit'].includes(t.dataset.col));}
+}
+function onScanReviewChange(e){
+ if(!scanState?.doc)return;const t=e.target;if(t.dataset.match!==undefined){const i=Number(t.dataset.match),r=scanState.doc.items[i],m=scanState.materials.find(x=>x.key===t.value);if(!r)return;
+ if(m){if(r.unit&&scanUnit(r.unit)!==m.unit&&!confirm('收据单位与历史材料不同。确定它们实际是同一个计价单位？不会自动换算数量或价格。')){t.value='';return}r.material=m.material;r.spec=m.spec;r.unit=m.unit;r.matchKey=m.key;let row=sq('[data-ridx="'+i+'"]');for(let k of ['material','spec','unit'])row.querySelector('[data-col="'+k+'"]').value=r[k];invalidateScanCheck();updateScanReview(true)}
+ }else if(t.dataset.sfield||t.dataset.col)onScanReviewInput(e)
+}
+function onScanReviewClick(e){const b=e.target.closest('[data-remove]');if(b&&scanState?.doc){scanState.doc.items.splice(Number(b.dataset.remove),1);if(!scanState.doc.items.length)scanState.doc.items.push(blankScanLine());renderScanReview()}}
+function updateScanReview(refreshMatches){
+ if(!scanState?.doc||sq('#scanReview')?.hidden)return;let d=scanState.doc,ms=scanState.materials;
+ d.items.forEach((r,i)=>{
+  const comp=sq('[data-comp="'+i+'"]');if(comp){const c=receiptComparison(r,d.date,d.vendor,ms);comp.className='scan-compare '+(c.type==='actual'?'matched':'');let pct=c.pct;
+   comp.innerHTML='<small>'+esc(c.label)+(c.vendor?' · '+esc(c.vendor):'')+'</small>'+(Number.isFinite(pct)?'<strong class="scan-delta '+(pct>0?'up':pct<0?'down':'flat')+'">'+(pct>0?'+':'')+pct.toFixed(1)+'%</strong>':'')}
+  if(refreshMatches){const sel=sq('[data-match="'+i+'"]');if(sel){let current=[key(r.material),key(r.spec),unitKey(r.unit)].join('|'),matches=matchReceiptMaterial(r,ms).suggestions;let exact=ms.find(x=>x.key===current);if(exact&&!matches.some(x=>x.key===exact.key))matches.unshift(exact);if(exact)r.matchKey=exact.key;sel.innerHTML='<option value="">'+(exact?'已匹配当前规格':'选择已有材料（可选）')+'</option>'+matches.map(m=>'<option value="'+esc(m.key)+'" '+(r.matchKey===m.key?'selected':'')+'>'+esc(m.material+' · '+(m.spec||'无规格')+' · '+m.unit)+'</option>').join('')+'<optgroup label="全部历史材料">'+ms.filter(m=>!matches.some(x=>x.key===m.key)).map(m=>'<option value="'+esc(m.key)+'">'+esc(m.material+' · '+(m.spec||'无规格')+' · '+m.unit)+'</option>').join('')+'</optgroup>'}}
+ });
+ let v=validateScanReceipt(d,getLocal()),box=sq('#scanValidation');sq('#scanCalculated').textContent=money(v.total);
+ const errors=v.errors,warnings=v.warnings;box.className='scan-validation '+(errors.length?'has-errors':warnings.length?'has-warnings':'is-valid');
+ box.innerHTML=errors.length?'<strong>请补齐或修正以下内容</strong><ul>'+errors.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':warnings.length?'<strong>需要核对</strong><ul>'+warnings.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<strong>✓ 数量、单价、金额与印刷合计一致</strong>';
+ if(errors.length&&warnings.length)box.innerHTML+='<ul>'+warnings.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+ const ex=sq('#scanExceptionWrap');ex.hidden=!warnings.length;if(!warnings.length)sq('#scanException').checked=false;
+ const verified=sq('#scanVerified').checked;const allow=(!warnings.length||sq('#scanException').checked);sq('#scanCommit').disabled=errors.length>0||!verified||!allow;
+}
+async function saveScannedReceipt(){
+ if(!scanState?.doc)return;const d=scanState.doc,v=validateScanReceipt(d,getLocal());
+ if(v.errors.length||!sq('#scanVerified').checked||(v.warnings.length&&!sq('#scanException').checked)){updateScanReview(false);return}
+ const button=sq('#scanCommit');button.disabled=true;button.textContent='正在保存…';
+ try{
+  const notes=[d.notes.trim(),d.printed_total!==''?'OCR 印刷合计：'+money(d.printed_total):'',d.printed_subtotal!==''?'OCR 印刷小计：'+money(d.printed_subtotal):'',v.warnings.length?'已人工确认警告：'+v.warnings.join('；'):'','收据照片/文字通过 OCR 或文本提取，录入前经用户对照确认。'].filter(Boolean).join('\n');
+  const payload={vendor:d.vendor.trim(),invoice_no:d.invoice_no.trim(),date:d.date,kind:d.kind,project:d.project.trim(),tax:v.tax,freight:v.freight,source:d.source,notes,scan_fingerprint:d.scan_fingerprint||'',ocr_reviewed:true,printed_total:d.printed_total===''?null:Number(d.printed_total),printed_subtotal:d.printed_subtotal===''?null:Number(d.printed_subtotal),items:v.valid.map(x=>({material:x.material.trim(),spec:x.spec.trim(),unit:scanUnit(x.unit),quantity:x.quantity,unit_price:x.unit_price,line_total:x.line_total,original_description:x.original_description}))};
+  let changes=v.valid.map(x=>({material:x.material,spec:x.spec,unit:x.unit,price:x.unit_price,comparison:receiptComparison(x,d.date,d.vendor,scanState.materials)}));
+  const created=await api('documents',{method:'POST',body:JSON.stringify(payload)});
+  closeScanner();await load();go('documents');toast('已保存收据 '+created.invoice_no+'，材料价格已同步更新。');
+  $('#detailTitle').textContent='收据已录入';
+  $('#detailBody').innerHTML='<div class="scan-success"><strong>✓ '+esc(created.vendor)+' · '+esc(created.invoice_no)+'</strong><p>已保存 '+created.items.length+' 条明细。金额 '+money(v.total)+'。新价格已归档到统一材料台账。</p></div>'+
+    table(['材料 / 规格','本次单价','历史对比'],changes.map(x=>'<tr><td><strong>'+esc(x.material)+'</strong><small>'+esc(x.spec)+' · '+esc(x.unit)+'</small></td><td class="numeric">'+price(x.price)+'</td><td><small>'+esc(x.comparison.label)+'</small>'+(Number.isFinite(x.comparison.pct)?change(x.comparison.pct):'')+'</td></tr>'))+
+    '<div class="actionrow"><button class="primary" data-action="document" data-id="'+esc(created.id)+'">查看已保存单据</button><button class="secondary" id="scanAgain">再扫描一张</button></div>';
+  $('#detail').showModal();$('#scanAgain').onclick=()=>{$('#detail').close();scanner()}
+ }catch(err){scanStatus('保存失败：'+err.message,null,true);button.textContent='确认并更新台账';updateScanReview(false)}
+}
+$('#scanReceipt').onclick=scanner;
+$('#scanClose').onclick=closeScanner;
+$('#scanDialog').addEventListener('cancel',e=>{e.preventDefault();closeScanner()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-action=scanReceipt]')){e.preventDefault();scanner()}});
+
+initCloudUI();
+$('#loginForm').addEventListener('submit',sbLogin);$('#authSignout').onclick=sbLogout;$('#authDialog').addEventListener('cancel',e=>e.preventDefault());openAuth();
+</script></body></html>
